@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rsoni — GeM IT Tender Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            pine: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#1B4332',
+              900: '#143326',
+            },
+            studio: {
+              bg: '#F8F9FA',
+              border: '#E5E7EB',
+              borderStrong: '#D1D5DB',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Crisp Excel-like table aesthetics */
+    body {
+      background-color: #F8F9FA;
+      color: #111827;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .excel-table {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    .excel-table th,
+    .excel-table td {
+      border-right: 1px solid #E5E7EB;
+      border-bottom: 1px solid #E5E7EB;
+    }
+    .excel-table th:first-child,
+    .excel-table td:first-child {
+      border-left: 1px solid #E5E7EB;
+    }
+    .excel-table thead th {
+      border-top: 1px solid #E5E7EB;
+      background-color: #F3F4F6;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .excel-table tbody tr:hover td {
+      background-color: #F0FDF4;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3F4F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1D5DB;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9CA3AF;
+    }
+    /* Smooth slide drawer */
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0.7; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .drawer-enter {
+      animation: slideInRight 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8F9FA] text-gray-900 antialiased">
+
+  <!-- =========================================================
+       TOP HEADER BAR
+       ========================================================= -->
+  <header class="bg-white border-b border-[#E5E7EB] sticky top-0 z-30">
+    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Logo -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 bg-[#1B4332] text-white flex items-center justify-center rounded-sm font-mono font-bold text-sm tracking-tight shrink-0 border border-[#143326]">
+          rs
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-gray-900 leading-none">rsoni</h1>
+            <span class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-medium bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] rounded-sm">v2.4 LIVE</span>
+          </div>
+          <p class="text-[11px] text-gray-500 font-medium truncate mt-0.5">GeM IT Tender Intelligence &amp; Eligibility Matrix</p>
+        </div>
+      </div>
+
+      <!-- Header Right Actions -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div class="hidden lg:flex flex-col items-end mr-2 text-right">
+          <span class="text-[11px] font-medium text-gray-500">Last GeM Sync</span>
+          <span id="lastSyncText" class="text-[11px] font-mono text-gray-800">28 Dec 2026, 20:42 IST</span>
+        </div>
+
+        <button
+          id="openBlueprintBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-700 bg-white border border-[#E5E7EB] hover:bg-gray-50 hover:border-gray-300 rounded-sm transition-colors"
+          title="View Python FastAPI Backend Blueprint"
+        >
+          <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+          <span class="hidden sm:inline">Python API Blueprint</span>
+          <span class="sm:hidden">API</span>
+        </button>
+
+        <button
+          id="exportCsvBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-700 bg-white border border-[#E5E7EB] hover:bg-gray-50 hover:border-gray-300 rounded-sm transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          <span class="hidden sm:inline">Export CSV</span>
+        </button>
+
+        <button
+          id="syncGemBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#1B4332] hover:bg-[#047857] border border-[#143326] rounded-sm transition-colors"
+        >
+          <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span id="syncBtnLabel">Sync GeM (Last 3 Months)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sync Progress Bar (shown only while syncing) -->
+    <div id="syncProgressWrapper" class="hidden bg-[#ecfdf5] border-t border-[#d1fae5] px-4 sm:px-6 py-2">
+      <div class="max-w-[1680px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs font-medium text-[#1B4332]">
+          <span class="inline-block w-2 h-2 rounded-full bg-[#047857] animate-pulse"></span>
+          <span id="syncStatusMsg">Connecting to GeM BidPlus Gateway (bidplus.gem.gov.in)...</span>
+        </div>
+        <div class="w-full sm:w-64 h-1.5 bg-[#d1fae5] overflow-hidden rounded-none">
+          <div id="syncProgressBar" class="h-full bg-[#047857] transition-all duration-200" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN LAYOUT: LEFT SIDEBAR + RIGHT WORKSPACE
+       ========================================================= -->
+  <div class="flex-1 flex flex-col lg:flex-row max-w-[1680px] w-full mx-auto">
+
+    <!-- LEFT SIDEBAR: My Certificates & Profile -->
+    <aside class="w-full lg:w-[295px] xl:w-[315px] shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-[#E5E7EB] flex flex-col">
+      <div class="p-4 border-b border-[#E5E7EB] bg-[#F8F9FA]">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-gray-800">My Certificates &amp; Profile</h2>
+          <span id="activeCertBadge" class="px-2 py-0.5 text-[11px] font-mono font-semibold bg-[#1B4332] text-white rounded-sm">
+            0 / 0
+          </span>
+        </div>
+        <p class="text-[11px] text-gray-500 mt-1 leading-relaxed">
+          Check the credentials your firm holds. Every tender row recalculates its Match % and missing documents live.
+        </p>
+
+        <!-- Quick Actions for Checkboxes -->
+        <div class="flex items-center gap-2 mt-3">
+          <button id="selectAllCertsBtn" type="button" class="text-[11px] font-medium text-[#047857] hover:underline">Select all</button>
+          <span class="text-gray-300">|</span>
+          <button id="clearAllCertsBtn" type="button" class="text-[11px] font-medium text-gray-500 hover:text-gray-800 hover:underline">Clear all</button>
+          <span class="text-gray-300">|</span>
+          <button id="resetDefaultCertsBtn" type="button" class="text-[11px] font-medium text-gray-500 hover:text-gray-800 hover:underline">Reset defaults</button>
+        </div>
+      </div>
+
+      <!-- Certificate Checkbox List -->
+      <div id="certificatesList" class="p-3 space-y-1 flex-1 overflow-y-auto max-h-[340px] lg:max-h-[calc(100vh-280px)]">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Add Custom Certificate -->
+      <div class="p-4 border-t border-[#E5E7EB] bg-[#F8F9FA]">
+        <label for="customCertInput" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
+          Add Custom Certificate
+        </label>
+        <form id="addCertForm" class="flex gap-1.5">
+          <input
+            id="customCertInput"
+            type="text"
+            placeholder="e.g. CMMI Level 5, SOC 2..."
+            class="flex-1 min-w-0 px-2.5 py-1.5 text-xs bg-white border border-[#E5E7EB] rounded-sm focus:outline-none focus:border-[#047857] focus:ring-1 focus:ring-[#047857]"
+          />
+          <button
+            type="submit"
+            class="px-3 py-1.5 text-xs font-semibold text-white bg-[#1B4332] hover:bg-[#047857] rounded-sm transition-colors shrink-0"
+          >
+            Add
+          </button>
+        </form>
+        <p class="text-[10px] text-gray-400 mt-1.5">Saved locally in your browser session.</p>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <main class="flex-1 min-w-0 flex flex-col p-4 sm:p-5 gap-4">
+
+      <!-- KPI STRIP (4 Crisp Square White Cards) -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- KPI 1 -->
+        <div class="bg-white border border-[#E5E7EB] p-3.5 sm:p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Total Tenders (3M)</span>
+            <span class="w-2 h-2 bg-gray-400 inline-block"></span>
+          </div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="kpiTotal" class="text-2xl font-bold font-mono text-gray-900">0</span>
+            <span class="text-[11px] text-gray-500">Oct–Dec 2026</span>
+          </div>
+        </div>
+        <!-- KPI 2 -->
+        <div class="bg-white border border-[#E5E7EB] p-3.5 sm:p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#047857]">Full Match (100%)</span>
+            <span class="w-2 h-2 bg-[#047857] inline-block"></span>
+          </div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="kpiFull" class="text-2xl font-bold font-mono text-[#047857]">0</span>
+            <span class="text-[11px] text-[#047857] font-medium">Ready to bid</span>
+          </div>
+        </div>
+        <!-- KPI 3 -->
+        <div class="bg-white border border-[#E5E7EB] p-3.5 sm:p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Partial Match (50–99%)</span>
+            <span class="w-2 h-2 bg-amber-500 inline-block"></span>
+          </div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="kpiPartial" class="text-2xl font-bold font-mono text-amber-700">0</span>
+            <span class="text-[11px] text-gray-500">1–2 docs gap</span>
+          </div>
+        </div>
+        <!-- KPI 4 -->
+        <div class="bg-white border border-[#E5E7EB] p-3.5 sm:p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-600">Low Match (&lt;50%)</span>
+            <span class="w-2 h-2 bg-red-500 inline-block"></span>
+          </div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="kpiLow" class="text-2xl font-bold font-mono text-gray-800">0</span>
+            <span class="text-[11px] text-gray-500">Missing docs</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN CONTROL BAR (Search, Date Pills, Min Match Dropdown, Category Pills) -->
+      <section class="bg-white border border-[#E5E7EB] p-3.5 sm:p-4 space-y-3">
+        <!-- Row 1: Search Bar + Match % Filter -->
+        <div class="flex flex-col md:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search by Tender ID, Title, Department, or keywords (e.g. Cloud, Java, Cybersecurity, AMC, Networking)..."
+              class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-[#F8F9FA] border border-[#E5E7EB] rounded-sm focus:bg-white focus:outline-none focus:border-[#047857] focus:ring-1 focus:ring-[#047857]"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs font-bold"
+              title="Clear search"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="matchFilterSelect" class="text-xs font-medium text-gray-600 whitespace-nowrap">Min Match:</label>
+            <select
+              id="matchFilterSelect"
+              class="px-3 py-2 text-xs font-medium bg-[#F8F9FA] border border-[#E5E7EB] rounded-sm focus:bg-white focus:outline-none focus:border-[#047857]"
+            >
+              <option value="0">All Matches</option>
+              <option value="50">50%+ Match</option>
+              <option value="75">75%+ Match</option>
+              <option value="100">100% Exact Match</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 2: Date Range Pills & Category Pills -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pt-1 border-t border-[#F3F4F6]">
+          <!-- Date Range Pills -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mr-1">Date:</span>
+            <button type="button" data-date="90" class="date-pill px-2.5 py-1 text-xs font-medium border rounded-sm transition-colors bg-[#1B4332] text-white border-[#1B4332]">Last 3 Months</button>
+            <button type="button" data-date="30" class="date-pill px-2.5 py-1 text-xs font-medium border rounded-sm transition-colors bg-white text-gray-700 border-[#E5E7EB] hover:bg-gray-50">Last 30 Days</button>
+            <button type="button" data-date="7" class="date-pill px-2.5 py-1 text-xs font-medium border rounded-sm transition-colors bg-white text-gray-700 border-[#E5E7EB] hover:bg-gray-50">Last 7 Days</button>
+            <button type="button" data-date="1" class="date-pill px-2.5 py-1 text-xs font-medium border rounded-sm transition-colors bg-white text-gray-700 border-[#E5E7EB] hover:bg-gray-50">Latest 24h</button>
+          </div>
+
+          <!-- Category Pills -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mr-1">Domain:</span>
+            <button type="button" data-cat="All" class="cat-pill px-2.5 py-1 text-xs font-medium border rounded-sm transition-colors bg-[#ecfdf5] text-[#047857] border-[#047857]">All IT</button>
+            <button type="button" data-cat="Software Dev" class="cat-pill px-2.5 py-1 text-xs font-medium border rounded-sm transition-colors bg-white text-gray-700 border-[#E5E7EB] hover:bg-gray-50">Software Dev</button>
+            <button type="button" data-cat="Cloud & Hosting" class="cat-pill px-2.5 py-1 text-xs font-medium border rounded-sm transition-colors bg-white text-gray-700 border-[#E5E7EB] hover:bg-gray-50">Cloud &amp; Hosting</button>
+            <button type="button" data-cat="Hardware/AMC" class="cat-pill px-2.5 py-1 text-xs font-medium border rounded-sm transition-colors bg-white text-gray-700 border-[#E5E7EB] hover:bg-gray-50">Hardware/AMC</button>
+            <button type="button" data-cat="Cybersecurity" class="cat-pill px-2.5 py-1 text-xs font-medium border rounded-sm transition-colors bg-white text-gray-700 border-[#E5E7EB] hover:bg-gray-50">Cybersecurity</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN EXCEL-LIKE DATA TABLE -->
+      <section class="bg-white border border-[#E5E7EB] flex flex-col flex-1 min-h-0">
+        <!-- Table Subheader -->
+        <div class="px-4 py-2.5 border-b border-[#E5E7EB] bg-[#F8F9FA] flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 text-gray-600">
+            <span class="font-semibold text-gray-900">Active GeM Bids</span>
+            <span class="text-gray-300">|</span>
+            <span id="tableCountLabel" class="font-mono text-gray-600">Showing 18 of 18 tenders</span>
+          </div>
+          <div class="text-[11px] text-gray-500 hidden sm:block">
+            Reference Date: <span class="font-mono font-medium text-gray-700">28 Dec 2026</span> &bull; Click column headers to sort
+          </div>
+        </div>
+
+        <!-- Horizontally Scrollable Table Wrapper -->
+        <div class="overflow-x-auto flex-1">
+          <table class="excel-table w-full text-left border-collapse min-w-[1060px]">
+            <thead>
+              <tr class="text-[11px] font-semibold uppercase tracking-wider text-gray-600 select-none">
+                <th class="px-3 py-2.5 cursor-pointer hover:bg-gray-200 transition-colors w-[160px]" data-sort="id">
+                  Tender ID <span class="sort-indicator ml-1 text-gray-400">↕</span>
+                </th>
+                <th class="px-3 py-2.5 cursor-pointer hover:bg-gray-200 transition-colors min-w-[270px]" data-sort="title">
+                  Title &amp; Department <span class="sort-indicator ml-1 text-gray-400">↕</span>
+                </th>
+                <th class="px-3 py-2.5 cursor-pointer hover:bg-gray-200 transition-colors w-[108px]" data-sort="published">
+                  Published <span class="sort-indicator ml-1 text-gray-400">↕</span>
+                </th>
+                <th class="px-3 py-2.5 cursor-pointer hover:bg-gray-200 transition-colors w-[125px]" data-sort="closing">
+                  Closing Date <span class="sort-indicator ml-1 text-gray-400">↕</span>
+                </th>
+                <th class="px-3 py-2.5 cursor-pointer hover:bg-gray-200 transition-colors w-[118px] text-right" data-sort="value">
+                  Est. Value (₹) <span class="sort-indicator ml-1 text-gray-400">↕</span>
+                </th>
+                <th class="px-3 py-2.5 cursor-pointer hover:bg-gray-200 transition-colors w-[135px]" data-sort="match">
+                  Match % <span class="sort-indicator ml-1 text-[#047857]">↓</span>
+                </th>
+                <th class="px-3 py-2.5 min-w-[260px]">
+                  Document Verification Status
+                </th>
+                <th class="px-3 py-2.5 w-[86px] text-center">
+                  Action
+                </th>
+              </tr>
+            </thead>
+            <tbody id="tendersTableBody" class="text-xs divide-y divide-[#E5E7EB]">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+
+          <!-- Empty State -->
+          <div id="emptyState" class="hidden py-16 px-4 text-center">
+            <div class="w-10 h-10 mx-auto mb-3 border border-[#E5E7EB] bg-[#F8F9FA] flex items-center justify-center text-gray-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <p class="text-sm font-semibold text-gray-800">No matching tenders found</p>
+            <p class="text-xs text-gray-500 mt-1">Try loosening your search keyword, date window, or minimum match % filter.</p>
+            <button id="resetFiltersBtn" type="button" class="mt-4 px-3 py-1.5 text-xs font-medium text-[#047857] border border-[#047857] bg-[#ecfdf5] rounded-sm hover:bg-[#d1fae5]">
+              Reset all filters
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE 'INSPECT TENDER' SIDE DRAWER
+       ========================================================= -->
+  <div id="inspectBackdrop" class="hidden fixed inset-0 bg-black/25 z-40" aria-hidden="true"></div>
+  <aside
+    id="inspectDrawer"
+    class="hidden fixed top-0 right-0 h-full w-full sm:w-[490px] bg-white border-l border-[#D1D5DB] z-50 flex flex-col shadow-xl drawer-enter"
+    role="dialog"
+    aria-modal="true"
+  >
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 border-b border-[#E5E7EB] bg-[#F8F9FA] flex items-start justify-between gap-4">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span id="drawerTenderId" class="font-mono text-xs font-bold text-[#1B4332] bg-[#ecfdf5] px-2 py-0.5 border border-[#a7f3d0]"></span>
+          <span id="drawerCategory" class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 border border-[#E5E7EB] bg-white text-gray-600"></span>
+        </div>
+        <h3 id="drawerTitle" class="text-sm font-bold text-gray-900 mt-2 leading-snug"></h3>
+        <p id="drawerDept" class="text-xs text-gray-600 mt-1"></p>
+      </div>
+      <button id="closeDrawerBtn" type="button" class="p-1.5 text-gray-400 hover:text-gray-800 hover:bg-gray-200 rounded-sm shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Content -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- Structured Meta Grid -->
+      <div class="grid grid-cols-2 border-t border-l border-[#E5E7EB]">
+        <div class="p-3 border-r border-b border-[#E5E7EB] bg-[#F8F9FA]">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-gray-500">Estimated Value</div>
+          <div id="drawerValue" class="text-sm font-bold font-mono text-gray-900 mt-0.5"></div>
+        </div>
+        <div class="p-3 border-r border-b border-[#E5E7EB] bg-[#F8F9FA]">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-gray-500">Eligibility Match</div>
+          <div id="drawerMatchBadge" class="mt-0.5"></div>
+        </div>
+        <div class="p-3 border-r border-b border-[#E5E7EB]">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-gray-500">Published Date</div>
+          <div id="drawerPublished" class="text-xs font-mono font-medium text-gray-800 mt-0.5"></div>
+        </div>
+        <div class="p-3 border-r border-b border-[#E5E7EB]">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-gray-500">Bid Closing Date</div>
+          <div id="drawerClosing" class="text-xs font-mono font-medium text-gray-800 mt-0.5"></div>
+        </div>
+      </div>
+
+      <!-- Scope Summary -->
+      <div>
+        <h4 class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">Technical Scope &amp; Keywords</h4>
+        <p id="drawerScope" class="text-xs text-gray-700 leading-relaxed bg-[#F8F9FA] p-3 border border-[#E5E7EB]"></p>
+      </div>
+
+      <!-- Matched Certificates -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-[#047857]">Matched Certificates</h4>
+          <span id="drawerMatchedCount" class="text-[11px] font-mono text-[#047857] font-semibold"></span>
+        </div>
+        <div id="drawerMatchedList" class="space-y-1.5"></div>
+      </div>
+
+      <!-- Missing Certificates with 1-click Add -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Missing Certificates (Action Required)</h4>
+          <span id="drawerMissingCount" class="text-[11px] font-mono text-amber-800 font-semibold"></span>
+        </div>
+        <div id="drawerMissingList" class="space-y-1.5"></div>
+      </div>
+    </div>
+
+    <!-- Drawer Footer Actions -->
+    <div class="p-4 border-t border-[#E5E7EB] bg-[#F8F9FA] flex items-center gap-2.5">
+      <button
+        id="copyBidRefBtn"
+        type="button"
+        class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-gray-800 bg-white border border-[#E5E7EB] hover:bg-gray-100 rounded-sm transition-colors"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        <span id="copyBidRefLabel">Copy Bid Reference</span>
+      </button>
+      <a
+        id="viewGemLink"
+        href="https://bidplus.gem.gov.in/all-bids"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#1B4332] hover:bg-[#047857] border border-[#143326] rounded-sm transition-colors"
+      >
+        <span>View on GeM Portal</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5h4v14H5V5z" />
+        </svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       PYTHON BACKEND API BLUEPRINT MODAL
+       ========================================================= -->
+  <div id="blueprintModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
+    <div class="bg-white border border-[#D1D5DB] w-full max-w-3xl max-h-[88vh] flex flex-col shadow-2xl fade-in">
+      <div class="px-5 py-3.5 border-b border-[#E5E7EB] bg-[#F8F9FA] flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-gray-900">rsoni — Python FastAPI GeM Sync Engine Blueprint</h3>
+          <p class="text-[11px] text-gray-500">Drop-in backend service to ingest live last-3-month IT bids from GeM / Tenderkart / Apify</p>
+        </div>
+        <button id="closeBlueprintBtn" type="button" class="p-1.5 text-gray-400 hover:text-gray-800 hover:bg-gray-200 rounded-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1 bg-[#111827] text-gray-100 font-mono text-[11px] leading-relaxed">
+<pre id="pythonCodeBlock" class="whitespace-pre-wrap"># main.py — rsoni GeM IT Tender Sync &amp; Eligibility Engine (FastAPI)
+# Install: pip install fastapi uvicorn httpx pydantic python-dateutil
+
+from datetime import datetime, timedelta
+from typing import List, Optional
+from fastapi import FastAPI, Query
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+import httpx
+
+app = FastAPI(title="rsoni GeM Tender Intelligence API", version="2.4.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+GEM_BIDPLUS_ENDPOINT = "https://bidplus.gem.gov.in/all-bids-data"
+
+class MatchRequest(BaseModel):
+    user_certificates: List[str]
+    keywords: Optional[str] = None
+    days_back: int = 90  # Default: Last 3 months
+
+def calculate_eligibility(required_docs: List[str], user_docs: List[str]) -&gt; dict:
+    user_norm = {d.strip().lower() for d in user_docs}
+    matched = [d for d in required_docs if d.strip().lower() in user_norm]
+    missing = [d for d in required_docs if d.strip().lower() not in user_norm]
+    pct = round((len(matched) / len(required_docs)) * 100) if required_docs else 100
+    return {"match_pct": pct, "matched_docs": matched, "missing_docs": missing}
+
+@app.post("/api/v1/gem/sync-and-match")
+async def sync_and_match(payload: MatchRequest):
+    cutoff_date = datetime.utcnow() - timedelta(days=payload.days_back)
+    # In production, pair with Tenderkart/Apify proxy or official GeM session cookie
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; rsoni-bot/2.4)"}
+    async with httpx.AsyncClient(timeout=20.0) as client:
+        resp = await client.post(
+            GEM_BIDPLUS_ENDPOINT,
+            data={"page": 1, "searchBid": payload.keywords or "IT Software Cloud"},
+            headers=headers,
+        )
+        raw_bids = resp.json().get("response", {}).get("response", {}).get("docs", [])
+
+    results = []
+    for bid in raw_bids:
+        pub_dt = datetime.fromisoformat(bid["final_start_date_sort"][0].replace("Z", ""))
+        if pub_dt &lt; cutoff_date:
+            continue
+        req_docs = bid.get("extracted_eligibility_certs", ["GST Registration", "PAN &amp; 3 Years ITR"])
+        score = calculate_eligibility(req_docs, payload.user_certificates)
+        results.append({
+            "id": bid["b_bid_number"][0],
+            "title": bid["b_category_name"][0],
+            "published": pub_dt.strftime("%Y-%m-%d"),
+            **score,
+        })
+
+    return {"synced_at": datetime.utcnow().isoformat(), "count": len(results), "tenders": results}</pre>
+      </div>
+      <div class="px-5 py-3 border-t border-[#E5E7EB] bg-[#F8F9FA] flex items-center justify-between">
+        <span class="text-[11px] text-gray-500">Run locally: <code class="font-mono bg-gray-200 px-1 py-0.5 text-gray-800">uvicorn main:app --reload --port 8000</code></span>
+        <button id="copyPythonBtn" type="button" class="px-3 py-1.5 text-xs font-semibold text-white bg-[#1B4332] hover:bg-[#047857] rounded-sm">
+          Copy Python Code
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-[60] bg-[#1B4332] text-white px-4 py-2.5 text-xs font-medium shadow-lg border border-[#143326] rounded-sm fade-in"></div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Reference "Today" date matching current date
+      const TODAY = new Date('2026-12-28T20:49:00+05:30');
+
+      // Standard GeM / IT eligibility certificates
+      const DEFAULT_CERTIFICATES = [
+        'ISO 9001:2015',
+        'ISO 27001',
+        'CMMI Level 3',
+        'MSME / Udyam Registration',
+        'Startup India DPIIT',
+        'GST Registration',
+        'OEM Authorization (MAF)',
+        'PAN & 3 Years ITR',
+        'Past Experience (3+ Govt Projects)',
+        'NSIC Registration',
+        'Make in India Class-I'
+      ];
+
+      // Initially checked certificates (realistic mid-size Indian IT firm profile)
+      const DEFAULT_CHECKED = [
+        'ISO 9001:2015',
+        'ISO 27001',
+        'MSME / Udyam Registration',
+        'GST Registration',
+        'PAN & 3 Years ITR',
+        'Past Experience (3+ Govt Projects)'
+      ];
+
+      // 18 Realistic Indian Government IT Tenders (Strictly Oct 2026 – Dec 28, 2026)
+      const TENDERS_DATA = [
+        {
+          id: 'GEM/2026/B/5894201',
+          title: 'Design, Development & Hosting of Unified Citizen Grievance Portal (Java / Spring Boot)',
+          dept: 'National Informatics Centre (NIC), MeitY',
+          category: 'Software Dev',
+          published: '2026-12-28',
+          closing: '2027-01-18',
+          value: 48500000,
+          scope: 'End-to-end microservices web application in Java/Spring Boot, PostgreSQL, REST APIs, GIGW 3.0 compliance, and 3-year O&M support.',
+          requiredDocs: ['ISO 9001:2015', 'ISO 27001', 'CMMI Level 3', 'GST Registration', 'PAN & 3 Years ITR', 'Past Experience (3+ Govt Projects)']
+        },
+        {
+          id: 'GEM/2026/B/5891044',
+          title: 'MeghRaj Government Cloud Managed Hosting & Disaster Recovery Services (36 Months)',
+          dept: 'Ministry of Electronics & IT (MeitY)',
+          category: 'Cloud & Hosting',
+          published: '2026-12-27',
+          closing: '2027-01-15',
+          value: 92000000,
+          scope: 'Active-active DR replication, Kubernetes cluster management, 99.95% uptime SLA, and 24x7 NOC monitoring on MeitY-empanelled cloud.',
+          requiredDocs: ['ISO 27001', 'ISO 9001:2015', 'GST Registration', 'PAN & 3 Years ITR', 'OEM Authorization (MAF)']
+        },
+        {
+          id: 'GEM/2026/B/5887512',
+          title: 'Annual Maintenance Contract (AMC) for Enterprise Servers, SAN Storage & Core Switches',
+          dept: 'Centre for Railway Information Systems (CRIS)',
+          category: 'Hardware/AMC',
+          published: '2026-12-24',
+          closing: '2027-01-10',
+          value: 31500000,
+          scope: 'Comprehensive on-site preventive and breakdown AMC for 140+ rack servers, Cisco/Arista core switches, and SAN arrays across Delhi NCR.',
+          requiredDocs: ['ISO 9001:2015', 'GST Registration', 'PAN & 3 Years ITR', 'OEM Authorization (MAF)', 'Past Experience (3+ Govt Projects)']
+        },
+        {
+          id: 'GEM/2026/B/5883090',
+          title: 'VAPT, CERT-In Security Audit & SOC-as-a-Service for Hospital Information System',
+          dept: 'AIIMS New Delhi (IT Division)',
+          category: 'Cybersecurity',
+          published: '2026-12-22',
+          closing: '2027-01-06',
+          value: 14200000,
+          scope: 'Quarterly web/mobile VAPT, SIEM log correlation, endpoint threat hunting, and compliance audit for 4,000+ clinical endpoints.',
+          requiredDocs: ['ISO 27001', 'GST Registration', 'PAN & 3 Years ITR', 'Past Experience (3+ Govt Projects)']
+        },
+        {
+          id: 'GEM/2026/B/5879640',
+          title: 'Supply & Commissioning of Campus-Wide Wi-Fi 6 Networking Equipment & Fiber Backbone',
+          dept: 'Indian Institute of Technology (IIT) Kanpur',
+          category: 'Hardware/AMC',
+          published: '2026-12-19',
+          closing: '2027-01-04',
+          value: 56000000,
+          scope: 'Procurement, cabling, installation and 5-year warranty of 650 enterprise Wi-Fi 6 access points, PoE+ switches, and controller.',
+          requiredDocs: ['ISO 9001:2015', 'OEM Authorization (MAF)', 'Make in India Class-I', 'GST Registration', 'PAN & 3 Years ITR']
+        },
+        {
+          id: 'GEM/2026/B/5872318',
+          title: 'Custom ERP & E-Office Workflow Automation Module for State Procurement Board',
+          dept: 'UP Electronics Corporation Ltd (UPLC)',
+          category: 'Software Dev',
+          published: '2026-12-15',
+          closing: '2027-01-02',
+          value: 22800000,
+          scope: 'React + Python FastAPI based procurement approval workflow, Aadhaar eSign integration, and digital audit trails.',
+          requiredDocs: ['ISO 9001:2015', 'MSME / Udyam Registration', 'GST Registration', 'PAN & 3 Years ITR']
+        },
+        {
+          id: 'GEM/2026/B/5868455',
+          title: 'Zero-Trust Firewall & DDoS Mitigation Appliance Upgrade for Defence Data Centre',
+          dept: 'Ministry of Defence (MoD) — DG Systems',
+          category: 'Cybersecurity',
+          published: '2026-12-10',
+          closing: '2026-12-31',
+          value: 74500000,
+          scope: 'Next-generation firewall cluster deployment, encrypted packet inspection, and 24x7 threat intelligence feeds.',
+          requiredDocs: ['ISO 27001', 'ISO 9001:2015', 'OEM Authorization (MAF)', 'Make in India Class-I', 'Past Experience (3+ Govt Projects)', 'PAN & 3 Years ITR']
+        },
+        {
+          id: 'GEM/2026/B/5864019',
+          title: 'AI-Based Document Digitization & OCR Search Platform for Land Records',
+          dept: 'Department of Land Resources, Govt of India',
+          category: 'Software Dev',
+          published: '2026-12-06',
+          closing: '2027-01-09',
+          value: 19500000,
+          scope: 'Bilingual Hindi/English OCR pipeline, metadata indexing, and web verification dashboard for 1.8 million scanned deeds.',
+          requiredDocs: ['Startup India DPIIT', 'MSME / Udyam Registration', 'GST Registration', 'ISO 9001:2015']
+        },
+        {
+          id: 'GEM/2026/B/5859122',
+          title: 'Hybrid Multi-Cloud Backup & Immutable Archival Solution (500 TB Capacity)',
+          dept: 'Employees Provident Fund Organisation (EPFO)',
+          category: 'Cloud & Hosting',
+          published: '2026-12-02',
+          closing: '2027-01-05',
+          value: 63000000,
+          scope: 'Ransomware-resilient immutable backups, automated snapshot scheduling, and cross-region S3-compatible object storage.',
+          requiredDocs: ['ISO 27001', 'CMMI Level 3', 'GST Registration', 'PAN & 3 Years ITR', 'OEM Authorization (MAF)']
+        },
+        {
+          id: 'GEM/2026/B/5852400',
+          title: 'Helpdesk Support & Manpower Outsourcing for District e-Governance Centres (40 Eng.)',
+          dept: 'Rajasthan Rajya Vidyut Prasaran / DoIT&C',
+          category: 'Hardware/AMC',
+          published: '2026-11-26',
+          closing: '2026-12-30',
+          value: 16800000,
+          scope: 'On-site L1/L2 IT support engineers for desktop troubleshooting, LAN upkeep, and ticketing system SLA management.',
+          requiredDocs: ['MSME / Udyam Registration', 'GST Registration', 'PAN & 3 Years ITR', 'NSIC Registration']
+        },
+        {
+          id: 'GEM/2026/B/5846711',
+          title: 'Mobile Application Modernization (Android/iOS) for Smart Public Transit Pass',
+          dept: 'Lucknow Smart City Limited',
+          category: 'Software Dev',
+          published: '2026-11-20',
+          closing: '2027-01-03',
+          value: 11400000,
+          scope: 'Flutter/React Native commuter app with UPI payment gateway, QR validation, live bus tracking API, and Hindi/English UI.',
+          requiredDocs: ['ISO 9001:2015', 'MSME / Udyam Registration', 'GST Registration', 'Past Experience (3+ Govt Projects)']
+        },
+        {
+          id: 'GEM/2026/B/5839902',
+          title: 'Managed SOC Monitoring & SIEM Licensing Renewal (2,500 Nodes)',
+          dept: 'Power Grid Corporation of India (POWERGRID)',
+          category: 'Cybersecurity',
+          published: '2026-11-14',
+          closing: '2027-01-08',
+          value: 44000000,
+          scope: 'Enterprise SIEM license renewal, custom correlation rules for OT/IT convergence, and quarterly tabletop drills.',
+          requiredDocs: ['ISO 27001', 'CMMI Level 3', 'OEM Authorization (MAF)', 'GST Registration', 'PAN & 3 Years ITR']
+        },
+        {
+          id: 'GEM/2026/B/5832541',
+          title: 'Cloud Migration & Containerization of Legacy .NET Treasury Applications',
+          dept: 'Finance Department, Govt of Maharashtra',
+          category: 'Cloud & Hosting',
+          published: '2026-11-08',
+          closing: '2027-01-01',
+          value: 52500000,
+          scope: 'Lift-and-shift + refactoring of 12 legacy treasury apps to Docker/Kubernetes with CI/CD pipelines and automated load testing.',
+          requiredDocs: ['ISO 27001', 'ISO 9001:2015', 'CMMI Level 3', 'Past Experience (3+ Govt Projects)', 'PAN & 3 Years ITR']
+        },
+        {
+          id: 'GEM/2026/B/5826809',
+          title: 'Procurement of 450 Desktop Workstations, UPS Units & 3-Year On-Site Warranty',
+          dept: 'Central Board of Indirect Taxes & Customs (CBIC)',
+          category: 'Hardware/AMC',
+          published: '2026-11-02',
+          closing: '2026-12-29',
+          value: 28900000,
+          scope: 'Supply of Core i7 business desktops with TPM 2.0, 24-inch monitors, line-interactive UPS, and delivery across 6 regional offices.',
+          requiredDocs: ['OEM Authorization (MAF)', 'Make in India Class-I', 'GST Registration', 'PAN & 3 Years ITR']
+        },
+        {
+          id: 'GEM/2026/B/5819430',
+          title: 'API Gateway & Identity Access Management (IAM) Implementation',
+          dept: 'Unique Identification Authority of India (UIDAI)',
+          category: 'Cybersecurity',
+          published: '2026-10-25',
+          closing: '2027-01-12',
+          value: 81000000,
+          scope: 'High-throughput OAuth2/OIDC gateway, mTLS certificate lifecycle management, rate limiting, and audit logging.',
+          requiredDocs: ['ISO 27001', 'CMMI Level 3', 'Past Experience (3+ Govt Projects)', 'OEM Authorization (MAF)', 'PAN & 3 Years ITR']
+        },
+        {
+          id: 'GEM/2026/B/5811205',
+          title: 'GIS Dashboard & Asset Mapping Web Portal for Rural Water Supply Scheme',
+          dept: 'Ministry of Jal Shakti (JJM Cell)',
+          category: 'Software Dev',
+          published: '2026-10-18',
+          closing: '2026-12-31',
+          value: 27600000,
+          scope: 'Leaflet/PostGIS interactive spatial portal with IoT flow-meter ingestion, village-level KPI drilldowns, and CSV/PDF reporting.',
+          requiredDocs: ['ISO 9001:2015', 'GST Registration', 'PAN & 3 Years ITR', 'Past Experience (3+ Govt Projects)']
+        },
+        {
+          id: 'GEM/2026/B/5804810',
+          title: 'GPU Cloud Compute Cluster Subscription for National Language Model Fine-Tuning',
+          dept: 'Centre for Development of Advanced Computing (C-DAC)',
+          category: 'Cloud & Hosting',
+          published: '2026-10-11',
+          closing: '2027-01-07',
+          value: 115000000,
+          scope: 'High-speed InfiniBand connected GPU nodes for 12-month reservation, isolated VPC, and sovereign India-only data residency.',
+          requiredDocs: ['ISO 27001', 'ISO 9001:2015', 'Make in India Class-I', 'GST Registration', 'PAN & 3 Years ITR']
+        },
+        {
+          id: 'GEM/2026/B/5798324',
+          title: 'Annual Rate Contract for Cybersecurity Awareness & Phishing Simulation Platform',
+          dept: 'National Highways Authority of India (NHAI)',
+          category: 'Cybersecurity',
+          published: '2026-10-04',
+          closing: '2026-12-30',
+          value: 8400000,
+          scope: 'SaaS-based simulated phishing campaigns, LMS training modules, and executive risk scoring dashboard for 6,000 staff.',
+          requiredDocs: ['Startup India DPIIT', 'MSME / Udyam Registration', 'GST Registration', 'ISO 27001']
+        }
+      ];
+
+      // Application State
+      let state = {
+        allCertificates: [...DEFAULT_CERTIFICATES],
+        checkedCertificates: new Set(DEFAULT_CHECKED),
+        searchQuery: '',
+        dateRangeDays: 90,
+        minMatchPct: 0,
+        category: 'All',
+        sortKey: 'match',
+        sortDir: 'desc',
+        selectedTenderId: null
+      };
+
+      // DOM References
+      const els = {
+        certificatesList: document.getElementById('certificatesList'),
+        activeCertBadge: document.getElementById('activeCertBadge'),
+        addCertForm: document.getElementById('addCertForm'),
+        customCertInput: document.getElementById('customCertInput'),
+        selectAllCertsBtn: document.getElementById('selectAllCertsBtn'),
+        clearAllCertsBtn: document.getElementById('clearAllCertsBtn'),
+        resetDefaultCertsBtn: document.getElementById('resetDefaultCertsBtn'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        matchFilterSelect: document.getElementById('matchFilterSelect'),
+        tendersTableBody: document.getElementById('tendersTableBody'),
+        tableCountLabel: document.getElementById('tableCountLabel'),
+        emptyState: document.getElementById('emptyState'),
+        resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+        kpiTotal: document.getElementById('kpiTotal'),
+        kpiFull: document.getElementById('kpiFull'),
+        kpiPartial: document.getElementById('kpiPartial'),
+        kpiLow: document.getElementById('kpiLow'),
+        syncGemBtn: document.getElementById('syncGemBtn'),
+        syncIcon: document.getElementById('syncIcon'),
+        syncBtnLabel: document.getElementById('syncBtnLabel'),
+        syncProgressWrapper: document.getElementById('syncProgressWrapper'),
+        syncStatusMsg: document.getElementById('syncStatusMsg'),
+        syncProgressBar: document.getElementById('syncProgressBar'),
+        lastSyncText: document.getElementById('lastSyncText'),
+        exportCsvBtn: document.getElementById('exportCsvBtn'),
+        // Drawer
+        inspectBackdrop: document.getElementById('inspectBackdrop'),
+        inspectDrawer: document.getElementById('inspectDrawer'),
+        closeDrawerBtn: document.getElementById('closeDrawerBtn'),
+        drawerTenderId: document.getElementById('drawerTenderId'),
+        drawerCategory: document.getElementById('drawerCategory'),
+        drawerTitle: document.getElementById('drawerTitle'),
+        drawerDept: document.getElementById('drawerDept'),
+        drawerValue: document.getElementById('drawerValue'),
+        drawerMatchBadge: document.getElementById('drawerMatchBadge'),
+        drawerPublished: document.getElementById('drawerPublished'),
+        drawerClosing: document.getElementById('drawerClosing'),
+        drawerScope: document.getElementById('drawerScope'),
+        drawerMatchedCount: document.getElementById('drawerMatchedCount'),
+        drawerMatchedList: document.getElementById('drawerMatchedList'),
+        drawerMissingCount: document.getElementById('drawerMissingCount'),
+        drawerMissingList: document.getElementById('drawerMissingList'),
+        copyBidRefBtn: document.getElementById('copyBidRefBtn'),
+        copyBidRefLabel: document.getElementById('copyBidRefLabel'),
+        // Blueprint Modal
+        openBlueprintBtn: document.getElementById('openBlueprintBtn'),
+        blueprintModal: document.getElementById('blueprintModal'),
+        closeBlueprintBtn: document.getElementById('closeBlueprintBtn'),
+        copyPythonBtn: document.getElementById('copyPythonBtn'),
+        pythonCodeBlock: document.getElementById('pythonCodeBlock'),
+        toast: document.getElementById('toast')
+      };
+
+      // Helpers
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          els.toast.classList.add('hidden');
+        }, 2800);
+      }
+
+      function formatINR(num) {
+        if (num >= 10000000) {
+          return '₹' + (num / 10000000).toFixed(2) + ' Cr';
+        }
+        return '₹' + (num / 100000).toFixed(1) + ' L';
+      }
+
+      function formatShortDate(dateStr) {
+        const d = new Date(dateStr + 'T00:00:00+05:30');
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      function getDaysDiffFromToday(dateStr) {
+        const d = new Date(dateStr + 'T00:00:00+05:30');
+        const diffMs = d - new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+        return Math.round(diffMs / (1000 * 60 * 60 * 24));
+      }
+
+      function getDaysSincePublished(dateStr) {
+        const d = new Date(dateStr + 'T00:00:00+05:30');
+        const todayMidnight = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+        return Math.round((todayMidnight - d) / (1000 * 60 * 60 * 24));
+      }
+
+      function evaluateTenderMatch(tender) {
+        const checkedLower = new Set(Array.from(state.checkedCertificates).map(c => c.toLowerCase()));
+        const matched = [];
+        const missing = [];
+        for (const req of tender.requiredDocs) {
+          if (checkedLower.has(req.toLowerCase())) {
+            matched.push(req);
+          } else {
+            missing.push(req);
+          }
+        }
+        const pct = tender.requiredDocs.length === 0 ? 100 : Math.round((matched.length / tender.requiredDocs.length) * 100);
+        return { matched, missing, pct };
+      }
+
+      function copyToClipboard(text, successMsg) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Copy failed. Please select and copy manually.');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      // Render Left Sidebar Certificates
+      function renderCertificates() {
+        els.activeCertBadge.textContent = `${state.checkedCertificates.size} / ${state.allCertificates.length}`;
+        els.certificatesList.innerHTML = state.allCertificates.map(cert => {
+          const isChecked = state.checkedCertificates.has(cert);
+          const safeId = 'cert-' + cert.replace(/[^a-zA-Z0-9]/g, '_');
+          return `
+            <label
+              for="${safeId}"
+              class="flex items-start gap-2.5 px-2.5 py-2 border cursor-pointer transition-colors ${
+                isChecked
+                  ? 'bg-[#ecfdf5] border-[#a7f3d0] text-gray-900'
+                  : 'bg-white border-transparent hover:bg-gray-50 hover:border-[#E5E7EB] text-gray-700'
+              }"
+            >
+              <input
+                id="${safeId}"
+                type="checkbox"
+                data-cert="${cert.replace(/"/g, '&quot;')}"
+                class="mt-0.5 w-3.5 h-3.5 accent-[#1B4332] rounded-none shrink-0 cursor-pointer"
+                ${isChecked ? 'checked' : ''}
+              />
+              <span class="text-xs leading-snug font-medium select-none">${cert}</span>
+            </label>
+          `;
+        }).join('');
+
+        // Bind checkbox change events
+        els.certificatesList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const name = e.target.getAttribute('data-cert');
+            if (e.target.checked) {
+              state.checkedCertificates.add(name);
+            } else {
+              state.checkedCertificates.delete(name);
+            }
+            renderAll();
+          });
+        });
+      }
+
+      // Filter & Sort Tenders
+      function getFilteredTenders() {
+        const q = state.searchQuery.trim().toLowerCase();
+
+        const enriched = TENDERS_DATA.map(t => ({
+          ...t,
+          eval: evaluateTenderMatch(t),
+          daysSincePub: getDaysSincePublished(t.published),
+          daysLeft: getDaysDiffFromToday(t.closing)
+        }));
+
+        const filtered = enriched.filter(item => {
+          // Date filter
+          if (item.daysSincePub > state.dateRangeDays) return false;
+          // Category filter
+          if (state.category !== 'All' && item.category !== state.category) return false;
+          // Min match % filter
+          if (item.eval.pct < state.minMatchPct) return false;
+          // Keyword search
+          if (q) {
+            const hay = `${item.id} ${item.title} ${item.dept} ${item.category} ${item.scope} ${item.requiredDocs.join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        // Sorting
+        filtered.sort((a, b) => {
+          let valA, valB;
+          switch (state.sortKey) {
+            case 'id': valA = a.id; valB = b.id; break;
+            case 'title': valA = a.title; valB = b.title; break;
+            case 'published': valA = a.published; valB = b.published; break;
+            case 'closing': valA = a.closing; valB = b.closing; break;
+            case 'value': valA = a.value; valB = b.value; break;
+            case 'match':
+            default:
+              valA = a.eval.pct; valB = b.eval.pct; break;
+          }
+          if (typeof valA === 'string') {
+            return state.sortDir === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+          }
+          return state.sortDir === 'asc' ? valA - valB : valB - valA;
+        });
+
+        return { allEnriched: enriched, filtered };
+      }
+
+      // Render KPIs + Table
+      function renderTableAndKpis() {
+        const { allEnriched, filtered } = getFilteredTenders();
+
+        // Update KPI strip across the full 3-month dataset (so user always sees global profile impact)
+        const total = allEnriched.length;
+        const full = allEnriched.filter(x => x.eval.pct === 100).length;
+        const partial = allEnriched.filter(x => x.eval.pct >= 50 && x.eval.pct < 100).length;
+        const low = allEnriched.filter(x => x.eval.pct < 50).length;
+
+        els.kpiTotal.textContent = total;
+        els.kpiFull.textContent = full;
+        els.kpiPartial.textContent = partial;
+        els.kpiLow.textContent = low;
+
+        els.tableCountLabel.textContent = `Showing ${filtered.length} of ${total} tenders`;
+
+        if (filtered.length === 0) {
+          els.tendersTableBody.innerHTML = '';
+          els.emptyState.classList.remove('hidden');
+          return;
+        }
+        els.emptyState.classList.add('hidden');
+
+        els.tendersTableBody.innerHTML = filtered.map(item => {
+          const pct = item.eval.pct;
+          let badgeClasses = 'bg-gray-100 text-gray-700 border-gray-300';
+          let barColor = 'bg-red-500';
+          if (pct >= 80) {
+            badgeClasses = 'bg-[#ecfdf5] text-[#047857] border-[#a7f3d0]';
+            barColor = 'bg-[#047857]';
+          } else if (pct >= 50) {
+            badgeClasses = 'bg-amber-50 text-amber-800 border-amber-200';
+            barColor = 'bg-amber-500';
+          } else {
+            badgeClasses = 'bg-red-50 text-red-700 border-red-200';
+            barColor = 'bg-red-500';
+          }
+
+          const daysLeftBadge = item.daysLeft <= 3
+            ? `<span class="inline-block mt-0.5 px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-red-50 text-red-700 border border-red-200">${item.daysLeft}d left</span>`
+            : `<span class="inline-block mt-0.5 px-1.5 py-0.5 text-[10px] font-mono font-medium bg-gray-100 text-gray-600 border border-gray-200">${item.daysLeft}d left</span>`;
+
+          const matchedChips = item.eval.matched.map(c =>
+            `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] whitespace-nowrap">✓ ${c}</span>`
+          ).join('');
+
+          const missingChips = item.eval.missing.map(c =>
+            `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium bg-amber-50 text-amber-800 border border-amber-200 whitespace-nowrap">✕ ${c}</span>`
+          ).join('');
+
+          return `
+            <tr class="bg-white transition-colors">
+              <td class="px-3 py-2.5 align-top">
+                <div class="font-mono text-[11px] font-semibold text-gray-900 whitespace-nowrap">${item.id}</div>
+                <span class="inline-block mt-1 px-1.5 py-0.5 text-[10px] font-medium bg-[#F8F9FA] text-gray-600 border border-[#E5E7EB]">${item.category}</span>
+              </td>
+              <td class="px-3 py-2.5 align-top">
+                <div class="font-semibold text-gray-900 leading-snug">${item.title}</div>
+                <div class="text-[11px] text-gray-500 mt-1">${item.dept}</div>
+              </td>
+              <td class="px-3 py-2.5 align-top font-mono text-[11px] text-gray-700 whitespace-nowrap">
+                ${formatShortDate(item.published)}
+              </td>
+              <td class="px-3 py-2.5 align-top whitespace-nowrap">
+                <div class="font-mono text-[11px] text-gray-900 font-medium">${formatShortDate(item.closing)}</div>
+                ${daysLeftBadge}
+              </td>
+              <td class="px-3 py-2.5 align-top text-right font-mono text-[11px] font-semibold text-gray-900 whitespace-nowrap">
+                ${formatINR(item.value)}
+              </td>
+              <td class="px-3 py-2.5 align-top">
+                <div class="inline-flex items-center justify-between w-full px-2 py-0.5 text-xs font-mono font-bold border ${badgeClasses}">
+                  <span>${pct}%</span>
+                  <span class="text-[10px] font-normal">${item.eval.matched.length}/${item.requiredDocs.length}</span>
+                </div>
+                <div class="w-full h-1.5 bg-gray-100 mt-1.5 overflow-hidden">
+                  <div class="h-full ${barColor} transition-all duration-300" style="width:${pct}%"></div>
+                </div>
+              </td>
+              <td class="px-3 py-2.5 align-top">
+                <div class="flex flex-wrap gap-1">
+                  ${matchedChips}
+                  ${missingChips}
+                </div>
+              </td>
+              <td class="px-3 py-2.5 align-top text-center">
+                <button
+                  type="button"
+                  data-inspect-id="${item.id}"
+                  class="inspect-btn px-2.5 py-1.5 text-[11px] font-semibold text-[#1B4332] bg-white border border-[#1B4332] hover:bg-[#1B4332] hover:text-white rounded-sm transition-colors"
+                >
+                  Inspect
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Bind Inspect buttons
+        els.tendersTableBody.querySelectorAll('.inspect-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openDrawer(btn.getAttribute('data-inspect-id'));
+          });
+        });
+
+        // Update Sort Indicators
+        document.querySelectorAll('th[data-sort]').forEach(th => {
+          const ind = th.querySelector('.sort-indicator');
+          if (th.getAttribute('data-sort') === state.sortKey) {
+            ind.textContent = state.sortDir === 'asc' ? '↑' : '↓';
+            ind.className = 'sort-indicator ml-1 text-[#047857]';
+          } else {
+            ind.textContent = '↕';
+            ind.className = 'sort-indicator ml-1 text-gray-400';
+          }
+        });
+      }
+
+      // Open / Refresh Inspect Drawer
+      function openDrawer(tenderId) {
+        state.selectedTenderId = tenderId;
+        const tender = TENDERS_DATA.find(t => t.id === tenderId);
+        if (!tender) return;
+
+        const { matched, missing, pct } = evaluateTenderMatch(tender);
+        els.drawerTenderId.textContent = tender.id;
+        els.drawerCategory.textContent = tender.category;
+        els.drawerTitle.textContent = tender.title;
+        els.drawerDept.textContent = tender.dept;
+        els.drawerValue.textContent = formatINR(tender.value);
+        els.drawerPublished.textContent = formatShortDate(tender.published);
+        els.drawerClosing.textContent = formatShortDate(tender.closing);
+        els.drawerScope.textContent = tender.scope;
+
+        const badgeColor = pct >= 80
+          ? 'bg-[#ecfdf5] text-[#047857] border-[#a7f3d0]'
+          : pct >= 50
+            ? 'bg-amber-50 text-amber-800 border-amber-200'
+            : 'bg-red-50 text-red-700 border-red-200';
+        els.drawerMatchBadge.innerHTML = `<span class="inline-block px-2 py-0.5 font-mono text-xs font-bold border ${badgeColor}">${pct}% Match (${matched.length}/${tender.requiredDocs.length})</span>`;
+
+        els.drawerMatchedCount.textContent = `${matched.length} verified`;
+        els.drawerMatchedList.innerHTML = matched.length > 0
+          ? matched.map(c => `
+              <div class="flex items-center gap-2 px-3 py-2 text-xs bg-[#ecfdf5] border border-[#a7f3d0] text-[#1B4332] font-medium">
+                <span class="font-bold">✓</span>
+                <span>${c}</span>
+              </div>
+            `).join('')
+          : `<div class="text-xs text-gray-500 italic px-3 py-2 bg-[#F8F9FA] border border-[#E5E7EB]">No required certificates matched yet.</div>`;
+
+        els.drawerMissingCount.textContent = `${missing.length} missing`;
+        els.drawerMissingList.innerHTML = missing.length > 0
+          ? missing.map(c => `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 text-xs bg-amber-50 border border-amber-200">
+                <div class="flex items-center gap-2 text-amber-900 font-medium">
+                  <span class="font-bold text-amber-700">✕</span>
+                  <span>${c}</span>
+                </div>
+                <button
+                  type="button"
+                  data-quick-add="${c.replace(/"/g, '&quot;')}"
+                  class="quick-add-cert-btn shrink-0 px-2 py-1 text-[10px] font-semibold text-white bg-[#1B4332] hover:bg-[#047857] rounded-sm transition-colors"
+                >
+                  I have this cert
+                </button>
+              </div>
+            `).join('')
+          : `<div class="text-xs text-[#047857] font-medium px-3 py-2 bg-[#ecfdf5] border border-[#a7f3d0]">All required documents are verified! This tender is ready to bid.</div>`;
+
+        // Bind one-click 'I have this cert' buttons
+        els.drawerMissingList.querySelectorAll('.quick-add-cert-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const certName = btn.getAttribute('data-quick-add');
+            if (!state.allCertificates.includes(certName)) {
+              state.allCertificates.push(certName);
+            }
+            state.checkedCertificates.add(certName);
+            showToast(`Added "${certName}" — Match scores recalculated live!`);
+            renderAll();
+            openDrawer(state.selectedTenderId);
+          });
+        });
+
+        els.inspectBackdrop.classList.remove('hidden');
+        els.inspectDrawer.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        els.inspectBackdrop.classList.add('hidden');
+        els.inspectDrawer.classList.add('hidden');
+        state.selectedTenderId = null;
+      }
+
+      function renderAll() {
+        renderCertificates();
+        renderTableAndKpis();
+      }
+
+      // Event Listeners
+      els.addCertForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = els.customCertInput.value.trim();
+        if (!val) return;
+        const exists = state.allCertificates.find(c => c.toLowerCase() === val.toLowerCase());
+        if (exists) {
+          state.checkedCertificates.add(exists);
+          showToast(`"${exists}" is already listed — checked it for you.`);
+        } else {
+          state.allCertificates.push(val);
+          state.checkedCertificates.add(val);
+          showToast(`Custom certificate "${val}" added & active.`);
+        }
+        els.customCertInput.value = '';
+        renderAll();
+      });
+
+      els.selectAllCertsBtn.addEventListener('click', () => {
+        state.checkedCertificates = new Set(state.allCertificates);
+        renderAll();
+      });
+
+      els.clearAllCertsBtn.addEventListener('click', () => {
+        state.checkedCertificates.clear();
+        renderAll();
+      });
+
+      els.resetDefaultCertsBtn.addEventListener('click', () => {
+        state.allCertificates = [...DEFAULT_CERTIFICATES];
+        state.checkedCertificates = new Set(DEFAULT_CHECKED);
+        renderAll();
+        showToast('Certificate profile reset to defaults.');
+      });
+
+      els.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        els.clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        renderTableAndKpis();
+      });
+
+      els.clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.add('hidden');
+        renderTableAndKpis();
+      });
+
+      els.matchFilterSelect.addEventListener('change', (e) => {
+        state.minMatchPct = parseInt(e.target.value, 10) || 0;
+        renderTableAndKpis();
+      });
+
+      // Date Range Pills
+      document.querySelectorAll('.date-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          state.dateRangeDays = parseInt(pill.getAttribute('data-date'), 10);
+          document.querySelectorAll('.date-pill').forEach(p => {
+            p.className = 'date-pill px-2.5 py-1 text-xs font-medium border rounded-sm transition-colors bg-white text-gray-700 border-[#E5E7EB] hover:bg-gray-50';
+          });
+          pill.className = 'date-pill px-2.5 py-1 text-xs font-medium border rounded-sm transition-colors bg-[#1B4332] text-white border-[#1B4332]';
+          renderTableAndKpis();
+        });
+      });
+
+      // Category Pills
+      document.querySelectorAll('.cat-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          state.category = pill.getAttribute('data-cat');
+          document.querySelectorAll('.cat-pill').forEach(p => {
+            p.className = 'cat-pill px-2.5 py-1 text-xs font-medium border rounded-sm transition-colors bg-white text-gray-700 border-[#E5E7EB] hover:bg-gray-50';
+          });
+          pill.className = 'cat-pill px-2.5 py-1 text-xs font-medium border rounded-sm transition-colors bg-[#ecfdf5] text-[#047857] border-[#047857]';
+          renderTableAndKpis();
+        });
+      });
+
+      // Reset all filters
+      els.resetFiltersBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.add('hidden');
+        state.minMatchPct = 0;
+        els.matchFilterSelect.value = '0';
+        state.dateRangeDays = 90;
+        state.category = 'All';
+        document.querySelector('.date-pill[data-date="90"]').click();
+        document.querySelector('.cat-pill[data-cat="All"]').click();
+        renderTableAndKpis();
+      });
+
+      // Table column sorting
+      document.querySelectorAll('th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.getAttribute('data-sort');
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortKey = key;
+            state.sortDir = key === 'title' || key === 'id' ? 'asc' : 'desc';
+          }
+          renderTableAndKpis();
+        });
+      });
+
+      // Sync GeM (Last 3 Months) Simulation
+      els.syncGemBtn.addEventListener('click', () => {
+        els.syncGemBtn.disabled = true;
+        els.syncIcon.classList.add('animate-spin');
+        els.syncBtnLabel.textContent = 'Syncing GeM...';
+        els.syncProgressWrapper.classList.remove('hidden');
+
+        const steps = [
+          { pct: 22, msg: 'Connecting to GeM BidPlus Gateway (Oct–Dec 2026)...' },
+          { pct: 54, msg: 'Fetching IT, Cloud, Software & Cybersecurity tenders...' },
+          { pct: 84, msg: 'Parsing eligibility clauses & matching certificates...' },
+          { pct: 100, msg: 'Sync complete! 18 active IT tenders verified.' }
+        ];
+
+        steps.forEach((step, idx) => {
+          setTimeout(() => {
+            els.syncProgressBar.style.width = step.pct + '%';
+            els.syncStatusMsg.textContent = step.msg;
+            if (idx === steps.length - 1) {
+              setTimeout(() => {
+                els.syncProgressWrapper.classList.add('hidden');
+                els.syncProgressBar.style.width = '0%';
+                els.syncIcon.classList.remove('animate-spin');
+                els.syncBtnLabel.textContent = 'Sync GeM (Last 3 Months)';
+                els.syncGemBtn.disabled = false;
+                const now = new Date();
+                els.lastSyncText.textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ' IST (Today)';
+                showToast('GeM portal synced successfully — 18 tenders up to date.');
+              }, 500);
+            }
+          }, (idx + 1) * 450);
+        });
+      });
+
+      // Export CSV
+      els.exportCsvBtn.addEventListener('click', () => {
+        const { filtered } = getFilteredTenders();
+        const headers = ['Tender ID', 'Title', 'Department', 'Category', 'Published Date', 'Closing Date', 'Est. Value (INR)', 'Match %', 'Matched Docs', 'Missing Docs'];
+        const rows = filtered.map(item => [
+          item.id,
+          `"${item.title.replace(/"/g, '""')}"`,
+          `"${item.dept.replace(/"/g, '""')}"`,
+          item.category,
+          item.published,
+          item.closing,
+          item.value,
+          item.eval.pct + '%',
+          `"${item.eval.matched.join('; ')}"`,
+          `"${item.eval.missing.join('; ')}"`
+        ]);
+        const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'rsoni_gem_tenders_2026.csv');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${filtered.length} tenders to CSV.`);
+      });
+
+      // Drawer close & copy
+      els.closeDrawerBtn.addEventListener('click', closeDrawer);
+      els.inspectBackdrop.addEventListener('click', closeDrawer);
+      els.copyBidRefBtn.addEventListener('click', () => {
+        if (!state.selectedTenderId) return;
+        copyToClipboard(state.selectedTenderId, `Copied bid reference: ${state.selectedTenderId}`);
+      });
+
+      // Blueprint Modal
+      els.openBlueprintBtn.addEventListener('click', () => {
+        els.blueprintModal.classList.remove('hidden');
+      });
+      els.closeBlueprintBtn.addEventListener('click', () => {
+        els.blueprintModal.classList.add('hidden');
+      });
+      els.blueprintModal.addEventListener('click', (e) => {
+        if (e.target === els.blueprintModal) els.blueprintModal.classList.add('hidden');
+      });
+      els.copyPythonBtn.addEventListener('click', () => {
+        copyToClipboard(els.pythonCodeBlock.textContent, 'Python FastAPI blueprint copied to clipboard.');
+      });
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

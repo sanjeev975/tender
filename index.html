@@ -614,7 +614,7 @@ async def sync_and_match(payload: MatchRequest):
       const TODAY = new Date('2026-12-28T20:49:00+05:30');
 
       // Live Render Backend URL
-      const API_BASE_URL = 'https://tender-79cz.onrender.com';
+      const API_BASE_URL = 'https://rsonitender.onrender.com';
 
       // Standard GeM / IT eligibility certificates
       const DEFAULT_CERTIFICATES = [
@@ -1378,7 +1378,7 @@ async def sync_and_match(payload: MatchRequest):
         els.syncBtnLabel.textContent = 'Syncing GeM...';
         els.syncProgressWrapper.classList.remove('hidden');
         els.syncProgressBar.style.width = '25%';
-        els.syncStatusMsg.textContent = 'Connecting to live backend (tender-79cz.onrender.com)...';
+        els.syncStatusMsg.textContent = 'Connecting to live backend (rsonitender.onrender.com)...';
 
         try {
           const response = await fetch(`${API_BASE_URL}/api/v1/gem/sync-and-match`, {

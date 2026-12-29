@@ -112,7 +112,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-lg font-bold tracking-tight text-gray-900 leading-none">rsoni</h1>
-            <span class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-medium bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] rounded-sm">v2.4 LIVE</span>
+            <span class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-medium bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] rounded-sm">DAILY</span>
           </div>
           <p class="text-[11px] text-gray-500 font-medium truncate mt-0.5">GeM IT Tender Intelligence &amp; Eligibility Matrix</p>
         </div>
@@ -121,8 +121,8 @@
       <!-- Header Right Actions -->
       <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
         <div class="hidden lg:flex flex-col items-end mr-2 text-right">
-          <span class="text-[11px] font-medium text-gray-500">Last GeM Sync</span>
-          <span id="lastSyncText" class="text-[11px] font-mono text-gray-800">28 Dec 2026, 20:42 IST</span>
+          <span class="text-[11px] font-medium text-gray-500">Last Updated</span>
+          <span id="lastSyncText" class="text-[11px] font-mono text-gray-800">Loading…</span>
         </div>
 
         <button
@@ -157,7 +157,7 @@
           <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          <span id="syncBtnLabel">Sync GeM (Last 3 Months)</span>
+          <span id="syncBtnLabel">Reload bids</span>
         </button>
       </div>
     </div>
@@ -191,7 +191,7 @@
           </span>
         </div>
         <p class="text-[11px] text-gray-500 mt-1 leading-relaxed">
-          Check the credentials your firm holds. Every tender row recalculates its Match % and missing documents live.
+          Check the credentials your firm holds. Match % is not available yet: bid requirements are not checked.
         </p>
 
         <!-- Quick Actions for Checkboxes -->
@@ -240,12 +240,12 @@
         <!-- KPI 1 -->
         <div class="bg-white border border-[#E5E7EB] p-3.5 sm:p-4 flex flex-col justify-between">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Total Tenders (3M)</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Total Tenders</span>
             <span class="w-2 h-2 bg-gray-400 inline-block"></span>
           </div>
           <div class="mt-2 flex items-baseline justify-between">
             <span id="kpiTotal" class="text-2xl font-bold font-mono text-gray-900">0</span>
-            <span class="text-[11px] text-gray-500">Oct–Dec 2026</span>
+            <span class="text-[11px] text-gray-500">Open bids</span>
           </div>
         </div>
         <!-- KPI 2 -->
@@ -351,10 +351,10 @@
           <div class="flex items-center gap-2 text-gray-600">
             <span class="font-semibold text-gray-900">Active GeM Bids</span>
             <span class="text-gray-300">|</span>
-            <span id="tableCountLabel" class="font-mono text-gray-600">Showing 18 of 18 tenders</span>
+            <span id="tableCountLabel" class="font-mono text-gray-600">Loading…</span>
           </div>
           <div class="text-[11px] text-gray-500 hidden sm:block">
-            Reference Date: <span class="font-mono font-medium text-gray-700">28 Dec 2026</span> &bull; Click column headers to sort
+            Click column headers to sort
           </div>
         </div>
 
@@ -610,11 +610,7 @@ async def sync_and_match(payload: MatchRequest):
     (function () {
       'use strict';
 
-      // Reference "Today" date matching current date
-      const TODAY = new Date('2026-12-28T20:49:00+05:30');
-
-      // Live Render Backend URL (Singapore region)
-      const API_BASE_URL = 'https://rsonitender.onrender.com';
+      const TODAY = new Date();
 
       // Standard GeM / IT eligibility certificates
       const DEFAULT_CERTIFICATES = [
@@ -641,207 +637,38 @@ async def sync_and_match(payload: MatchRequest):
         'Past Experience (3+ Govt Projects)'
       ];
 
-      // 18 Realistic Indian Government IT Tenders (Strictly Oct 2026 – Dec 28, 2026)
-      const TENDERS_DATA = [
-        {
-          id: 'GEM/2026/B/5894201',
-          title: 'Design, Development & Hosting of Unified Citizen Grievance Portal (Java / Spring Boot)',
-          dept: 'National Informatics Centre (NIC), MeitY',
-          category: 'Software Dev',
-          published: '2026-12-28',
-          closing: '2027-01-18',
-          value: 48500000,
-          scope: 'End-to-end microservices web application in Java/Spring Boot, PostgreSQL, REST APIs, GIGW 3.0 compliance, and 3-year O&M support.',
-          requiredDocs: ['ISO 9001:2015', 'ISO 27001', 'CMMI Level 3', 'GST Registration', 'PAN & 3 Years ITR', 'Past Experience (3+ Govt Projects)']
-        },
-        {
-          id: 'GEM/2026/B/5891044',
-          title: 'MeghRaj Government Cloud Managed Hosting & Disaster Recovery Services (36 Months)',
-          dept: 'Ministry of Electronics & IT (MeitY)',
-          category: 'Cloud & Hosting',
-          published: '2026-12-27',
-          closing: '2027-01-15',
-          value: 92000000,
-          scope: 'Active-active DR replication, Kubernetes cluster management, 99.95% uptime SLA, and 24x7 NOC monitoring on MeitY-empanelled cloud.',
-          requiredDocs: ['ISO 27001', 'ISO 9001:2015', 'GST Registration', 'PAN & 3 Years ITR', 'OEM Authorization (MAF)']
-        },
-        {
-          id: 'GEM/2026/B/5887512',
-          title: 'Annual Maintenance Contract (AMC) for Enterprise Servers, SAN Storage & Core Switches',
-          dept: 'Centre for Railway Information Systems (CRIS)',
-          category: 'Hardware/AMC',
-          published: '2026-12-24',
-          closing: '2027-01-10',
-          value: 31500000,
-          scope: 'Comprehensive on-site preventive and breakdown AMC for 140+ rack servers, Cisco/Arista core switches, and SAN arrays across Delhi NCR.',
-          requiredDocs: ['ISO 9001:2015', 'GST Registration', 'PAN & 3 Years ITR', 'OEM Authorization (MAF)', 'Past Experience (3+ Govt Projects)']
-        },
-        {
-          id: 'GEM/2026/B/5883090',
-          title: 'VAPT, CERT-In Security Audit & SOC-as-a-Service for Hospital Information System',
-          dept: 'AIIMS New Delhi (IT Division)',
-          category: 'Cybersecurity',
-          published: '2026-12-22',
-          closing: '2027-01-06',
-          value: 14200000,
-          scope: 'Quarterly web/mobile VAPT, SIEM log correlation, endpoint threat hunting, and compliance audit for 4,000+ clinical endpoints.',
-          requiredDocs: ['ISO 27001', 'GST Registration', 'PAN & 3 Years ITR', 'Past Experience (3+ Govt Projects)']
-        },
-        {
-          id: 'GEM/2026/B/5879640',
-          title: 'Supply & Commissioning of Campus-Wide Wi-Fi 6 Networking Equipment & Fiber Backbone',
-          dept: 'Indian Institute of Technology (IIT) Kanpur',
-          category: 'Hardware/AMC',
-          published: '2026-12-19',
-          closing: '2027-01-04',
-          value: 56000000,
-          scope: 'Procurement, cabling, installation and 5-year warranty of 650 enterprise Wi-Fi 6 access points, PoE+ switches, and controller.',
-          requiredDocs: ['ISO 9001:2015', 'OEM Authorization (MAF)', 'Make in India Class-I', 'GST Registration', 'PAN & 3 Years ITR']
-        },
-        {
-          id: 'GEM/2026/B/5872318',
-          title: 'Custom ERP & E-Office Workflow Automation Module for State Procurement Board',
-          dept: 'UP Electronics Corporation Ltd (UPLC)',
-          category: 'Software Dev',
-          published: '2026-12-15',
-          closing: '2027-01-02',
-          value: 22800000,
-          scope: 'React + Python FastAPI based procurement approval workflow, Aadhaar eSign integration, and digital audit trails.',
-          requiredDocs: ['ISO 9001:2015', 'MSME / Udyam Registration', 'GST Registration', 'PAN & 3 Years ITR']
-        },
-        {
-          id: 'GEM/2026/B/5868455',
-          title: 'Zero-Trust Firewall & DDoS Mitigation Appliance Upgrade for Defence Data Centre',
-          dept: 'Ministry of Defence (MoD) — DG Systems',
-          category: 'Cybersecurity',
-          published: '2026-12-10',
-          closing: '2026-12-31',
-          value: 74500000,
-          scope: 'Next-generation firewall cluster deployment, encrypted packet inspection, and 24x7 threat intelligence feeds.',
-          requiredDocs: ['ISO 27001', 'ISO 9001:2015', 'OEM Authorization (MAF)', 'Make in India Class-I', 'Past Experience (3+ Govt Projects)', 'PAN & 3 Years ITR']
-        },
-        {
-          id: 'GEM/2026/B/5864019',
-          title: 'AI-Based Document Digitization & OCR Search Platform for Land Records',
-          dept: 'Department of Land Resources, Govt of India',
-          category: 'Software Dev',
-          published: '2026-12-06',
-          closing: '2027-01-09',
-          value: 19500000,
-          scope: 'Bilingual Hindi/English OCR pipeline, metadata indexing, and web verification dashboard for 1.8 million scanned deeds.',
-          requiredDocs: ['Startup India DPIIT', 'MSME / Udyam Registration', 'GST Registration', 'ISO 9001:2015']
-        },
-        {
-          id: 'GEM/2026/B/5859122',
-          title: 'Hybrid Multi-Cloud Backup & Immutable Archival Solution (500 TB Capacity)',
-          dept: 'Employees Provident Fund Organisation (EPFO)',
-          category: 'Cloud & Hosting',
-          published: '2026-12-02',
-          closing: '2027-01-05',
-          value: 63000000,
-          scope: 'Ransomware-resilient immutable backups, automated snapshot scheduling, and cross-region S3-compatible object storage.',
-          requiredDocs: ['ISO 27001', 'CMMI Level 3', 'GST Registration', 'PAN & 3 Years ITR', 'OEM Authorization (MAF)']
-        },
-        {
-          id: 'GEM/2026/B/5852400',
-          title: 'Helpdesk Support & Manpower Outsourcing for District e-Governance Centres (40 Eng.)',
-          dept: 'Rajasthan Rajya Vidyut Prasaran / DoIT&C',
-          category: 'Hardware/AMC',
-          published: '2026-11-26',
-          closing: '2026-12-30',
-          value: 16800000,
-          scope: 'On-site L1/L2 IT support engineers for desktop troubleshooting, LAN upkeep, and ticketing system SLA management.',
-          requiredDocs: ['MSME / Udyam Registration', 'GST Registration', 'PAN & 3 Years ITR', 'NSIC Registration']
-        },
-        {
-          id: 'GEM/2026/B/5846711',
-          title: 'Mobile Application Modernization (Android/iOS) for Smart Public Transit Pass',
-          dept: 'Lucknow Smart City Limited',
-          category: 'Software Dev',
-          published: '2026-11-20',
-          closing: '2027-01-03',
-          value: 11400000,
-          scope: 'Flutter/React Native commuter app with UPI payment gateway, QR validation, live bus tracking API, and Hindi/English UI.',
-          requiredDocs: ['ISO 9001:2015', 'MSME / Udyam Registration', 'GST Registration', 'Past Experience (3+ Govt Projects)']
-        },
-        {
-          id: 'GEM/2026/B/5839902',
-          title: 'Managed SOC Monitoring & SIEM Licensing Renewal (2,500 Nodes)',
-          dept: 'Power Grid Corporation of India (POWERGRID)',
-          category: 'Cybersecurity',
-          published: '2026-11-14',
-          closing: '2027-01-08',
-          value: 44000000,
-          scope: 'Enterprise SIEM license renewal, custom correlation rules for OT/IT convergence, and quarterly tabletop drills.',
-          requiredDocs: ['ISO 27001', 'CMMI Level 3', 'OEM Authorization (MAF)', 'GST Registration', 'PAN & 3 Years ITR']
-        },
-        {
-          id: 'GEM/2026/B/5832541',
-          title: 'Cloud Migration & Containerization of Legacy .NET Treasury Applications',
-          dept: 'Finance Department, Govt of Maharashtra',
-          category: 'Cloud & Hosting',
-          published: '2026-11-08',
-          closing: '2027-01-01',
-          value: 52500000,
-          scope: 'Lift-and-shift + refactoring of 12 legacy treasury apps to Docker/Kubernetes with CI/CD pipelines and automated load testing.',
-          requiredDocs: ['ISO 27001', 'ISO 9001:2015', 'CMMI Level 3', 'Past Experience (3+ Govt Projects)', 'PAN & 3 Years ITR']
-        },
-        {
-          id: 'GEM/2026/B/5826809',
-          title: 'Procurement of 450 Desktop Workstations, UPS Units & 3-Year On-Site Warranty',
-          dept: 'Central Board of Indirect Taxes & Customs (CBIC)',
-          category: 'Hardware/AMC',
-          published: '2026-11-02',
-          closing: '2026-12-29',
-          value: 28900000,
-          scope: 'Supply of Core i7 business desktops with TPM 2.0, 24-inch monitors, line-interactive UPS, and delivery across 6 regional offices.',
-          requiredDocs: ['OEM Authorization (MAF)', 'Make in India Class-I', 'GST Registration', 'PAN & 3 Years ITR']
-        },
-        {
-          id: 'GEM/2026/B/5819430',
-          title: 'API Gateway & Identity Access Management (IAM) Implementation',
-          dept: 'Unique Identification Authority of India (UIDAI)',
-          category: 'Cybersecurity',
-          published: '2026-10-25',
-          closing: '2027-01-12',
-          value: 81000000,
-          scope: 'High-throughput OAuth2/OIDC gateway, mTLS certificate lifecycle management, rate limiting, and audit logging.',
-          requiredDocs: ['ISO 27001', 'CMMI Level 3', 'Past Experience (3+ Govt Projects)', 'OEM Authorization (MAF)', 'PAN & 3 Years ITR']
-        },
-        {
-          id: 'GEM/2026/B/5811205',
-          title: 'GIS Dashboard & Asset Mapping Web Portal for Rural Water Supply Scheme',
-          dept: 'Ministry of Jal Shakti (JJM Cell)',
-          category: 'Software Dev',
-          published: '2026-10-18',
-          closing: '2026-12-31',
-          value: 27600000,
-          scope: 'Leaflet/PostGIS interactive spatial portal with IoT flow-meter ingestion, village-level KPI drilldowns, and CSV/PDF reporting.',
-          requiredDocs: ['ISO 9001:2015', 'GST Registration', 'PAN & 3 Years ITR', 'Past Experience (3+ Govt Projects)']
-        },
-        {
-          id: 'GEM/2026/B/5804810',
-          title: 'GPU Cloud Compute Cluster Subscription for National Language Model Fine-Tuning',
-          dept: 'Centre for Development of Advanced Computing (C-DAC)',
-          category: 'Cloud & Hosting',
-          published: '2026-10-11',
-          closing: '2027-01-07',
-          value: 115000000,
-          scope: 'High-speed InfiniBand connected GPU nodes for 12-month reservation, isolated VPC, and sovereign India-only data residency.',
-          requiredDocs: ['ISO 27001', 'ISO 9001:2015', 'Make in India Class-I', 'GST Registration', 'PAN & 3 Years ITR']
-        },
-        {
-          id: 'GEM/2026/B/5798324',
-          title: 'Annual Rate Contract for Cybersecurity Awareness & Phishing Simulation Platform',
-          dept: 'National Highways Authority of India (NHAI)',
-          category: 'Cybersecurity',
-          published: '2026-10-04',
-          closing: '2026-12-30',
-          value: 8400000,
-          scope: 'SaaS-based simulated phishing campaigns, LMS training modules, and executive risk scoring dashboard for 6,000 staff.',
-          requiredDocs: ['Startup India DPIIT', 'MSME / Udyam Registration', 'GST Registration', 'ISO 27001']
-        }
-      ];
+      // Filled from tenders.json (written daily by the GitHub Action)
+      const TENDERS_DATA = [];
+
+      const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      function inferCategory(title) {
+        if (/\b(cyber|security|vapt|soc|siem|firewall|antivirus)\b/i.test(title)) return 'Cybersecurity';
+        if (/\b(cloud|hosting|saas|backup)\b/i.test(title)) return 'Cloud & Hosting';
+        if (/\b(amc|maintenance|server|computer|desktop|laptop|network(ing)?|switch|router|ups|hardware)\b/i.test(title)) return 'Hardware/AMC';
+        if (/\b(software|application|portal|website|erp|app)\b/i.test(title)) return 'Software Dev';
+        return 'Other';
+      }
+
+      async function loadTenders() {
+        const response = await fetch('tenders.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error(`tenders.json returned ${response.status}`);
+        const data = await response.json();
+        TENDERS_DATA.splice(0, TENDERS_DATA.length, ...data.tenders.map(t => ({
+          id: t.id,
+          title: t.title,
+          dept: t.dept || 'Department not listed',
+          category: inferCategory(t.title),
+          published: t.published,
+          closing: t.closing,
+          value: 0,
+          url: String(t.url || '').startsWith('https://bidplus.gem.gov.in/') ? t.url : 'https://bidplus.gem.gov.in/all-bids',
+          scope: 'Scope and eligibility are not checked here. Read the bid document on GeM.',
+          requiredDocs: []
+        })));
+        els.lastSyncText.textContent = new Date(data.synced_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' IST';
+        renderAll();
+      }
 
       // Application State
       let state = {
@@ -851,7 +678,7 @@ async def sync_and_match(payload: MatchRequest):
         dateRangeDays: 90,
         minMatchPct: 0,
         category: 'All',
-        sortKey: 'match',
+        sortKey: 'published',
         sortDir: 'desc',
         selectedTenderId: null
       };
@@ -923,6 +750,7 @@ async def sync_and_match(payload: MatchRequest):
       }
 
       function formatINR(num) {
+        if (!num) return '—';
         if (num >= 10000000) {
           return '₹' + (num / 10000000).toFixed(2) + ' Cr';
         }
@@ -930,6 +758,7 @@ async def sync_and_match(payload: MatchRequest):
       }
 
       function formatShortDate(dateStr) {
+        if (!dateStr) return '—';
         const d = new Date(dateStr + 'T00:00:00+05:30');
         return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
       }
@@ -957,7 +786,7 @@ async def sync_and_match(payload: MatchRequest):
             missing.push(req);
           }
         }
-        const pct = tender.requiredDocs.length === 0 ? 100 : Math.round((matched.length / tender.requiredDocs.length) * 100);
+        const pct = tender.requiredDocs.length === 0 ? null : Math.round((matched.length / tender.requiredDocs.length) * 100);
         return { matched, missing, pct };
       }
 
@@ -1035,7 +864,8 @@ async def sync_and_match(payload: MatchRequest):
           // Category filter
           if (state.category !== 'All' && item.category !== state.category) return false;
           // Min match % filter
-          if (item.eval.pct < state.minMatchPct) return false;
+          if (state.minMatchPct && (item.eval.pct === null || item.eval.pct < state.minMatchPct)) return false;
+          if (item.daysLeft < 0) return false;
           // Keyword search
           if (q) {
             const hay = `${item.id} ${item.title} ${item.dept} ${item.category} ${item.scope} ${item.requiredDocs.join(' ')}`.toLowerCase();
@@ -1074,7 +904,7 @@ async def sync_and_match(payload: MatchRequest):
         const total = allEnriched.length;
         const full = allEnriched.filter(x => x.eval.pct === 100).length;
         const partial = allEnriched.filter(x => x.eval.pct >= 50 && x.eval.pct < 100).length;
-        const low = allEnriched.filter(x => x.eval.pct < 50).length;
+        const low = allEnriched.filter(x => x.eval.pct !== null && x.eval.pct < 50).length;
 
         els.kpiTotal.textContent = total;
         els.kpiFull.textContent = full;
@@ -1092,6 +922,7 @@ async def sync_and_match(payload: MatchRequest):
 
         els.tendersTableBody.innerHTML = filtered.map(item => {
           const pct = item.eval.pct;
+          const checked = pct !== null;
           let badgeClasses = 'bg-gray-100 text-gray-700 border-gray-300';
           let barColor = 'bg-red-500';
           if (pct >= 80) {
@@ -1120,12 +951,12 @@ async def sync_and_match(payload: MatchRequest):
           return `
             <tr class="bg-white transition-colors">
               <td class="px-3 py-2.5 align-top">
-                <div class="font-mono text-[11px] font-semibold text-gray-900 whitespace-nowrap">${item.id}</div>
+                <div class="font-mono text-[11px] font-semibold text-gray-900 whitespace-nowrap">${esc(item.id)}</div>
                 <span class="inline-block mt-1 px-1.5 py-0.5 text-[10px] font-medium bg-[#F8F9FA] text-gray-600 border border-[#E5E7EB]">${item.category}</span>
               </td>
               <td class="px-3 py-2.5 align-top">
-                <div class="font-semibold text-gray-900 leading-snug">${item.title}</div>
-                <div class="text-[11px] text-gray-500 mt-1">${item.dept}</div>
+                <div class="font-semibold text-gray-900 leading-snug">${esc(item.title)}</div>
+                <div class="text-[11px] text-gray-500 mt-1">${esc(item.dept)}</div>
               </td>
               <td class="px-3 py-2.5 align-top font-mono text-[11px] text-gray-700 whitespace-nowrap">
                 ${formatShortDate(item.published)}
@@ -1138,24 +969,24 @@ async def sync_and_match(payload: MatchRequest):
                 ${formatINR(item.value)}
               </td>
               <td class="px-3 py-2.5 align-top">
-                <div class="inline-flex items-center justify-between w-full px-2 py-0.5 text-xs font-mono font-bold border ${badgeClasses}">
+                ${checked ? `<div class="inline-flex items-center justify-between w-full px-2 py-0.5 text-xs font-mono font-bold border ${badgeClasses}">
                   <span>${pct}%</span>
                   <span class="text-[10px] font-normal">${item.eval.matched.length}/${item.requiredDocs.length}</span>
                 </div>
                 <div class="w-full h-1.5 bg-gray-100 mt-1.5 overflow-hidden">
                   <div class="h-full ${barColor} transition-all duration-300" style="width:${pct}%"></div>
-                </div>
+                </div>` : `<span class="text-[11px] text-gray-500">Not checked</span>`}
               </td>
               <td class="px-3 py-2.5 align-top">
                 <div class="flex flex-wrap gap-1">
-                  ${matchedChips}
+                  ${matchedChips}${checked ? '' : '<span class="text-[11px] text-gray-500">Read bid document</span>'}
                   ${missingChips}
                 </div>
               </td>
               <td class="px-3 py-2.5 align-top text-center">
                 <button
                   type="button"
-                  data-inspect-id="${item.id}"
+                  data-inspect-id="${esc(item.id)}"
                   class="inspect-btn px-2.5 py-1.5 text-[11px] font-semibold text-[#1B4332] bg-white border border-[#1B4332] hover:bg-[#1B4332] hover:text-white rounded-sm transition-colors"
                 >
                   Inspect
@@ -1206,7 +1037,7 @@ async def sync_and_match(payload: MatchRequest):
           : pct >= 50
             ? 'bg-amber-50 text-amber-800 border-amber-200'
             : 'bg-red-50 text-red-700 border-red-200';
-        els.drawerMatchBadge.innerHTML = `<span class="inline-block px-2 py-0.5 font-mono text-xs font-bold border ${badgeColor}">${pct}% Match (${matched.length}/${tender.requiredDocs.length})</span>`;
+        els.drawerMatchBadge.innerHTML = pct === null ? '<span class="text-xs text-gray-500">Not checked</span>' : `<span class="inline-block px-2 py-0.5 font-mono text-xs font-bold border ${badgeColor}">${pct}% Match (${matched.length}/${tender.requiredDocs.length})</span>`;
 
         els.drawerMatchedCount.textContent = `${matched.length} verified`;
         els.drawerMatchedList.innerHTML = matched.length > 0
@@ -1235,6 +1066,7 @@ async def sync_and_match(payload: MatchRequest):
                 </button>
               </div>
             `).join('')
+          : pct === null ? '<div class="text-xs text-gray-500 px-3 py-2">Requirements not checked. Read the bid document.</div>'
           : `<div class="text-xs text-[#047857] font-medium px-3 py-2 bg-[#ecfdf5] border border-[#a7f3d0]">All required documents are verified! This tender is ready to bid.</div>`;
 
         // Bind one-click 'I have this cert' buttons
@@ -1250,6 +1082,8 @@ async def sync_and_match(payload: MatchRequest):
             openDrawer(state.selectedTenderId);
           });
         });
+
+        document.getElementById('viewGemLink').href = tender.url;
 
         els.inspectBackdrop.classList.remove('hidden');
         els.inspectDrawer.classList.remove('hidden');
@@ -1371,78 +1205,16 @@ async def sync_and_match(payload: MatchRequest):
         });
       });
 
-      // Sync GeM (Last 3 Months) — Wired to Live Render Backend
+      // Reload the latest saved bids
       els.syncGemBtn.addEventListener('click', async () => {
         els.syncGemBtn.disabled = true;
-        els.syncIcon.classList.add('animate-spin');
-        els.syncBtnLabel.textContent = 'Syncing GeM...';
-        els.syncProgressWrapper.classList.remove('hidden');
-        els.syncProgressBar.style.width = '25%';
-        els.syncStatusMsg.textContent = 'Connecting to live backend (rsonitender.onrender.com)...';
-
         try {
-          const response = await fetch(`${API_BASE_URL}/api/v1/gem/sync-and-match`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              user_certificates: Array.from(state.checkedCertificates),
-              keywords: state.searchQuery.trim() || 'IT Software Cloud',
-              days_back: state.dateRangeDays || 90
-            })
-          });
-
-          els.syncProgressBar.style.width = '70%';
-          els.syncStatusMsg.textContent = 'Parsing live GeM tenders & matching certificates...';
-
-          if (!response.ok) {
-            const errData = await response.json().catch(() => ({}));
-            throw new Error(errData.detail || `Server responded with ${response.status}`);
-          }
-
-          const data = await response.json();
-
-          if (Array.isArray(data.tenders) && data.tenders.length > 0) {
-            const normalized = data.tenders.map(t => ({
-              id: t.id || 'UNKNOWN',
-              title: t.title || 'GeM IT Tender',
-              dept: t.dept || 'Government Department',
-              category: t.category || 'Software Dev',
-              published: t.published || new Date().toISOString().slice(0, 10),
-              closing: t.closing || new Date().toISOString().slice(0, 10),
-              value: t.value || 0,
-              scope: t.scope || `Live bid fetched from GeM BidPlus (${t.id}). Verify full BOQ on portal.`,
-              requiredDocs: Array.isArray(t.matched_docs) || Array.isArray(t.missing_docs)
-                ? [...(t.matched_docs || []), ...(t.missing_docs || [])]
-                : ['GST Registration', 'PAN & 3 Years ITR']
-            }));
-
-            // Replace dataset in-place with live tenders and re-render
-            TENDERS_DATA.splice(0, TENDERS_DATA.length, ...normalized);
-            renderTableAndKpis();
-            els.syncProgressBar.style.width = '100%';
-            els.syncStatusMsg.textContent = `Live sync complete! ${normalized.length} GeM tenders loaded.`;
-            const now = new Date();
-            els.lastSyncText.textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ' IST (LIVE)';
-            showToast(`Loaded ${normalized.length} live tenders from GeM via Render!`);
-          } else {
-            els.syncProgressBar.style.width = '100%';
-            const noticeMsg = data.notice || 'Backend connected — 0 new live bids returned (showing current dataset).';
-            els.syncStatusMsg.textContent = noticeMsg;
-            showToast(noticeMsg);
-          }
+          await loadTenders();
+          showToast(`Loaded ${TENDERS_DATA.length} bids.`);
         } catch (err) {
-          console.error('GeM Sync Error:', err);
-          els.syncProgressBar.style.width = '100%';
-          els.syncStatusMsg.textContent = 'Live sync failed — keeping current cached tenders.';
-          showToast(`Backend error: ${err.message}`);
+          showToast(`Could not load bids: ${err.message}`);
         } finally {
-          setTimeout(() => {
-            els.syncProgressWrapper.classList.add('hidden');
-            els.syncProgressBar.style.width = '0%';
-            els.syncIcon.classList.remove('animate-spin');
-            els.syncBtnLabel.textContent = 'Sync GeM (Last 3 Months)';
-            els.syncGemBtn.disabled = false;
-          }, 900);
+          els.syncGemBtn.disabled = false;
         }
       });
 
@@ -1457,8 +1229,8 @@ async def sync_and_match(payload: MatchRequest):
           item.category,
           item.published,
           item.closing,
-          item.value,
-          item.eval.pct + '%',
+          item.value || '',
+          item.eval.pct === null ? 'Not checked' : item.eval.pct + '%',
           `"${item.eval.matched.join('; ')}"`,
           `"${item.eval.missing.join('; ')}"`
         ]);
@@ -1499,6 +1271,7 @@ async def sync_and_match(payload: MatchRequest):
 
       // Initial render
       renderAll();
+      loadTenders().catch(err => showToast(`Could not load bids: ${err.message}`));
     })();
   </script>
 </body>

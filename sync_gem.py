@@ -1,6 +1,7 @@
 # Fetches new GeM bids through an Apify actor and merges them into tenders.json
 import json
 import os
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -10,7 +11,7 @@ OUTPUT_FILE = "tenders.json"
 INPUT = {
     "keywords": ["software", "cloud", "cyber security", "networking", "server", "computer maintenance"],
     "maxItems": 75,
-    "onlyNew": True,
+    "sortBy": "newest",
 }
 
 request = urllib.request.Request(
@@ -21,8 +22,12 @@ request = urllib.request.Request(
         "Authorization": f"Bearer {os.environ['APIFY_TOKEN']}",
     },
 )
-with urllib.request.urlopen(request, timeout=320) as response:
-    items = json.load(response)
+try:
+    with urllib.request.urlopen(request, timeout=320) as response:
+        items = json.load(response)
+except urllib.error.HTTPError as err:
+    # Show Apify's own explanation, not just the status code
+    raise SystemExit(f"Apify error {err.code}: {err.read().decode(errors='replace')}")
 
 try:
     with open(OUTPUT_FILE, encoding="utf-8") as f:

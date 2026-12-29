@@ -613,6 +613,9 @@ async def sync_and_match(payload: MatchRequest):
       // Reference "Today" date matching current date
       const TODAY = new Date('2026-12-28T20:49:00+05:30');
 
+      // Live Render Backend URL
+      const API_BASE_URL = 'https://tender-79cz.onrender.com';
+
       // Standard GeM / IT eligibility certificates
       const DEFAULT_CERTIFICATES = [
         'ISO 9001:2015',
@@ -1368,38 +1371,78 @@ async def sync_and_match(payload: MatchRequest):
         });
       });
 
-      // Sync GeM (Last 3 Months) Simulation
-      els.syncGemBtn.addEventListener('click', () => {
+      // Sync GeM (Last 3 Months) — Wired to Live Render Backend
+      els.syncGemBtn.addEventListener('click', async () => {
         els.syncGemBtn.disabled = true;
         els.syncIcon.classList.add('animate-spin');
         els.syncBtnLabel.textContent = 'Syncing GeM...';
         els.syncProgressWrapper.classList.remove('hidden');
+        els.syncProgressBar.style.width = '25%';
+        els.syncStatusMsg.textContent = 'Connecting to live backend (tender-79cz.onrender.com)...';
 
-        const steps = [
-          { pct: 22, msg: 'Connecting to GeM BidPlus Gateway (Oct–Dec 2026)...' },
-          { pct: 54, msg: 'Fetching IT, Cloud, Software & Cybersecurity tenders...' },
-          { pct: 84, msg: 'Parsing eligibility clauses & matching certificates...' },
-          { pct: 100, msg: 'Sync complete! 18 active IT tenders verified.' }
-        ];
+        try {
+          const response = await fetch(`${API_BASE_URL}/api/v1/gem/sync-and-match`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              user_certificates: Array.from(state.checkedCertificates),
+              keywords: state.searchQuery.trim() || 'IT Software Cloud',
+              days_back: state.dateRangeDays || 90
+            })
+          });
 
-        steps.forEach((step, idx) => {
+          els.syncProgressBar.style.width = '70%';
+          els.syncStatusMsg.textContent = 'Parsing live GeM tenders & matching certificates...';
+
+          if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            throw new Error(errData.detail || `Server responded with ${response.status}`);
+          }
+
+          const data = await response.json();
+
+          if (Array.isArray(data.tenders) && data.tenders.length > 0) {
+            const normalized = data.tenders.map(t => ({
+              id: t.id || 'UNKNOWN',
+              title: t.title || 'GeM IT Tender',
+              dept: t.dept || 'Government Department',
+              category: t.category || 'Software Dev',
+              published: t.published || new Date().toISOString().slice(0, 10),
+              closing: t.closing || new Date().toISOString().slice(0, 10),
+              value: t.value || 0,
+              scope: t.scope || `Live bid fetched from GeM BidPlus (${t.id}). Verify full BOQ on portal.`,
+              requiredDocs: Array.isArray(t.matched_docs) || Array.isArray(t.missing_docs)
+                ? [...(t.matched_docs || []), ...(t.missing_docs || [])]
+                : ['GST Registration', 'PAN & 3 Years ITR']
+            }));
+
+            // Replace dataset in-place with live tenders and re-render
+            TENDERS_DATA.splice(0, TENDERS_DATA.length, ...normalized);
+            renderTableAndKpis();
+            els.syncProgressBar.style.width = '100%';
+            els.syncStatusMsg.textContent = `Live sync complete! ${normalized.length} GeM tenders loaded.`;
+            const now = new Date();
+            els.lastSyncText.textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ' IST (LIVE)';
+            showToast(`Loaded ${normalized.length} live tenders from GeM via Render!`);
+          } else {
+            els.syncProgressBar.style.width = '100%';
+            els.syncStatusMsg.textContent = 'Backend connected — 0 new live bids returned (showing current dataset).';
+            showToast('Live API connected! 0 matching bids returned for this keyword.');
+          }
+        } catch (err) {
+          console.error('GeM Sync Error:', err);
+          els.syncProgressBar.style.width = '100%';
+          els.syncStatusMsg.textContent = 'Live sync failed — keeping current cached tenders.';
+          showToast(`Backend error: ${err.message}`);
+        } finally {
           setTimeout(() => {
-            els.syncProgressBar.style.width = step.pct + '%';
-            els.syncStatusMsg.textContent = step.msg;
-            if (idx === steps.length - 1) {
-              setTimeout(() => {
-                els.syncProgressWrapper.classList.add('hidden');
-                els.syncProgressBar.style.width = '0%';
-                els.syncIcon.classList.remove('animate-spin');
-                els.syncBtnLabel.textContent = 'Sync GeM (Last 3 Months)';
-                els.syncGemBtn.disabled = false;
-                const now = new Date();
-                els.lastSyncText.textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ' IST (Today)';
-                showToast('GeM portal synced successfully — 18 tenders up to date.');
-              }, 500);
-            }
-          }, (idx + 1) * 450);
-        });
+            els.syncProgressWrapper.classList.add('hidden');
+            els.syncProgressBar.style.width = '0%';
+            els.syncIcon.classList.remove('animate-spin');
+            els.syncBtnLabel.textContent = 'Sync GeM (Last 3 Months)';
+            els.syncGemBtn.disabled = false;
+          }, 900);
+        }
       });
 
       // Export CSV

@@ -58,7 +58,7 @@ def health_check():
 
 @app.post("/api/v1/gem/sync-and-match")
 async def sync_and_match(payload: MatchRequest):
-    """Fetch recent IT bids from GeM BidPlus and score eligibility against user certificates."""
+    """Fetch recent IT bids from GeM BidPlus with session cookie & graceful fallback."""
     cutoff_date = datetime.now(timezone.utc) - timedelta(days=payload.days_back)
     headers = {
         "User-Agent": (
@@ -66,10 +66,22 @@ async def sync_and_match(payload: MatchRequest):
             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
         ),
         "Accept": "application/json, text/javascript, */*; q=0.01",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": "https://bidplus.gem.gov.in/all-bids",
     }
 
+    raw_bids = []
     try:
-        async with httpx.AsyncClient(timeout=20.0, follow_redirects=True) as client:
+        # verify=False handles .gov.in SSL chain quirks on Linux cloud containers
+        async with httpx.AsyncClient(
+            timeout=15.0,
+            follow_redirects=True,
+            verify=False,
+        ) as client:
+            # Step 1: Warm up session cookie from the main GeM bids page
+            await client.get("https://bidplus.gem.gov.in/all-bids", headers=headers)
+
+            # Step 2: Query the BidPlus data endpoint using that session
             resp = await client.post(
                 GEM_BIDPLUS_ENDPOINT,
                 data={"page": 1, "searchBid": payload.keywords or "IT Software Cloud"},
@@ -78,16 +90,18 @@ async def sync_and_match(payload: MatchRequest):
             resp.raise_for_status()
             data = resp.json()
             raw_bids = data.get("response", {}).get("response", {}).get("docs", [])
-    except httpx.HTTPError as exc:
-        raise HTTPException(
-            status_code=502,
-            detail=f"Failed to reach GeM BidPlus gateway: {str(exc)}",
-        )
-    except ValueError:
-        raise HTTPException(
-            status_code=502,
-            detail="GeM returned a non-JSON response (possible session/bot protection).",
-        )
+    except Exception as exc:
+        # Free & safe fallback: don't crash the frontend with a 502 error
+        return {
+            "synced_at": datetime.now(timezone.utc).isoformat(),
+            "count": 0,
+            "tenders": [],
+            "live_blocked": True,
+            "notice": (
+                "GeM BidPlus blocked or timed out on Render's cloud IP "
+                f"({type(exc).__name__}). Keeping your existing tenders safe."
+            ),
+        }
 
     results = []
     for bid in raw_bids:

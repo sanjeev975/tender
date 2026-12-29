@@ -1426,8 +1426,9 @@ async def sync_and_match(payload: MatchRequest):
             showToast(`Loaded ${normalized.length} live tenders from GeM via Render!`);
           } else {
             els.syncProgressBar.style.width = '100%';
-            els.syncStatusMsg.textContent = 'Backend connected — 0 new live bids returned (showing current dataset).';
-            showToast('Live API connected! 0 matching bids returned for this keyword.');
+            const noticeMsg = data.notice || 'Backend connected — 0 new live bids returned (showing current dataset).';
+            els.syncStatusMsg.textContent = noticeMsg;
+            showToast(noticeMsg);
           }
         } catch (err) {
           console.error('GeM Sync Error:', err);

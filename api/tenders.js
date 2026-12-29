@@ -18,6 +18,8 @@ export default async function handler(req, res) {
   let cookieHeader = "";
   let csrfToken = "";
   let homeStatus = 0;
+  let htmlLength = 0;
+  let csrfSnippet = "not found";
 
   try {
     const homeResp = await fetch("https://bidplus.gem.gov.in/all-bids", {
@@ -38,8 +40,14 @@ export default async function handler(req, res) {
       .join("; ");
 
     const html = await homeResp.text();
+    htmlLength = html.length;
     const csrfMatch = html.match(/csrf_bd_gem_nk['"]?\s*[:=]\s*['"]([a-f0-9]+)['"]/i);
     csrfToken = csrfMatch ? csrfMatch[1] : "";
+
+    const csrfSnippetIdx = html.toLowerCase().indexOf("csrf");
+    if (csrfSnippetIdx !== -1) {
+      csrfSnippet = html.slice(Math.max(0, csrfSnippetIdx - 30), csrfSnippetIdx + 120);
+    }
   } catch (err) {
     return res.status(502).json({
       error: "GeM warm-up failed",
@@ -52,7 +60,9 @@ export default async function handler(req, res) {
   const debug = {
     region: process.env.VERCEL_REGION,
     homeStatus,
+    htmlLength,
     hasCsrf: Boolean(csrfToken),
+    csrfSnippet,
     cookieCount: cookieHeader ? cookieHeader.split(";").length : 0,
     keywords: {},
   };
@@ -111,7 +121,10 @@ export default async function handler(req, res) {
         tenders.push({ id: bidId, title: bid?.b_category_name?.[0] || "IT Tender" });
       }
     } catch (err) {
-      debug.keywords[kw] = { error: err.message };
+      debug.keywords[kw] = {
+        error: err.message,
+        cause: err.cause?.code || err.cause?.message || String(err.cause || ""),
+      };
     }
   }
 

@@ -5,13 +5,13 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-URL = ("https://api.apify.com/v2/actors/angadseth~gem-tenders-scraper/"
-       "run-sync-get-dataset-items?maxTotalChargeUsd=0.16")
+URL = ("https://api.apify.com/v2/actors/automatic~gem-tenders-scraper/"
+       "run-sync-get-dataset-items?maxTotalChargeUsd=0.15")
 OUTPUT_FILE = "tenders.json"
 INPUT = {
     "keywords": ["software", "cloud", "cyber security", "networking", "server", "computer maintenance"],
-    "maxItems": 75,
-    "sortBy": "newest",
+    "maxResults": 100,
+    "sort": "newest",
 }
 
 request = urllib.request.Request(
@@ -35,6 +35,9 @@ try:
 except FileNotFoundError:
     tenders = {}
 
+if items:
+    print("Fields returned:", ", ".join(sorted(items[0])))
+
 added = 0
 for bid in items:
     bid_id = bid.get("bidNumber")
@@ -45,9 +48,9 @@ for bid in items:
         "id": bid_id,
         "title": bid.get("items") or "GeM bid",
         "dept": bid.get("department") or bid.get("ministry") or "",
-        "published": (bid.get("bidStartDate") or "")[:10],
-        "closing": (bid.get("bidEndDate") or "")[:10],
-        "url": bid.get("documentUrl") or "https://bidplus.gem.gov.in/all-bids",
+        "published": (bid.get("startAt") or bid.get("startDate") or "")[:10],
+        "closing": (bid.get("endAt") or "")[:10],
+        "url": bid.get("url") or "https://bidplus.gem.gov.in/all-bids",
     }
 
 # Keep bids that are still open (IST dates)

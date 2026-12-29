@@ -3,6 +3,8 @@
 
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional
+import json
+import re
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -58,7 +60,7 @@ def health_check():
 
 @app.post("/api/v1/gem/sync-and-match")
 async def sync_and_match(payload: MatchRequest):
-    """Fetch recent IT bids from GeM BidPlus with session cookie & graceful fallback."""
+    """Fetch recent IT bids from GeM BidPlus with CSRF token extraction & graceful fallback."""
     cutoff_date = datetime.now(timezone.utc) - timedelta(days=payload.days_back)
     headers = {
         "User-Agent": (
@@ -68,23 +70,47 @@ async def sync_and_match(payload: MatchRequest):
         "Accept": "application/json, text/javascript, */*; q=0.01",
         "X-Requested-With": "XMLHttpRequest",
         "Referer": "https://bidplus.gem.gov.in/all-bids",
+        "Origin": "https://bidplus.gem.gov.in",
     }
 
     raw_bids = []
     try:
         # verify=False handles .gov.in SSL chain quirks on Linux cloud containers
         async with httpx.AsyncClient(
-            timeout=15.0,
+            timeout=20.0,
             follow_redirects=True,
             verify=False,
         ) as client:
-            # Step 1: Warm up session cookie from the main GeM bids page
-            await client.get("https://bidplus.gem.gov.in/all-bids", headers=headers)
+            # Step 1: Warm up session cookie & grab CSRF token from GeM HTML
+            home_resp = await client.get("https://bidplus.gem.gov.in/all-bids", headers=headers)
+            csrf_match = re.search(
+                r"csrf_bd_gem_nk['\"]?\s*[:=]\s*['\"]([a-f0-9]+)['\"]",
+                home_resp.text,
+            )
+            csrf_token = csrf_match.group(1) if csrf_match else ""
 
-            # Step 2: Query the BidPlus data endpoint using that session
+            # Step 2: Send the exact form payload format GeM BidPlus expects
+            gem_payload = {
+                "page": 1,
+                "param": {
+                    "searchBid": payload.keywords or "IT",
+                    "searchType": "fullText",
+                },
+                "filter": {
+                    "bidStatusType": "ongoing_bids",
+                    "byType": "all",
+                    "highBidValue": "",
+                    "byEndDate": {"from": "", "to": ""},
+                    "sort": "Bid-End-Date-Oldest",
+                },
+            }
+            form_data = {"payload": json.dumps(gem_payload)}
+            if csrf_token:
+                form_data["csrf_bd_gem_nk"] = csrf_token
+
             resp = await client.post(
                 GEM_BIDPLUS_ENDPOINT,
-                data={"page": 1, "searchBid": payload.keywords or "IT Software Cloud"},
+                data=form_data,
                 headers=headers,
             )
             resp.raise_for_status()
@@ -98,7 +124,7 @@ async def sync_and_match(payload: MatchRequest):
             "tenders": [],
             "live_blocked": True,
             "notice": (
-                "GeM BidPlus blocked or timed out on Render's cloud IP "
+                "GeM BidPlus blocked or timed out on Render's Singapore IP "
                 f"({type(exc).__name__}). Keeping your existing tenders safe."
             ),
         }

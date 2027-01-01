@@ -1,7 +1,15 @@
 {
-  "synced_at": "2026-12-31T09:46:03.154437+00:00",
-  "count": 172,
+  "synced_at": "2027-01-01T10:03:48.955578+00:00",
+  "count": 191,
   "tenders": [
+    {
+      "id": "GEM/2027/R/799744",
+      "title": "Gate Pass Management Software including installation and commissioning",
+      "dept": "Department of Defence",
+      "published": "2027-01-02",
+      "closing": "2027-01-04",
+      "url": "https://bidplus.gem.gov.in/showradocumentPdf/10384386"
+    },
     {
       "id": "GEM/2026/R/799080",
       "title": "Walk through Door Frame Metal Detector with accessories,Automatic Boom Barrier with control panel and accessories,Security Intrusion Detection Sensors with control unit and accessories,RFID Proximity Access Control System with card reader controller and software,RFID Proximity Card Tags,CCTV System with cameras NVR storage monitor and accessories,Emergency Security Lighting with allied accessories,Internal Electrical Wiring Switches Sockets DBs MCBs and Allied Works,LED Light Fittings and Power Points with Cabling,Hand Held Metal Detector as per MHA QR",
@@ -25,6 +33,94 @@
       "published": "2027-01-01",
       "closing": "2027-01-02",
       "url": "https://bidplus.gem.gov.in/showradocumentPdf/10377637"
+    },
+    {
+      "id": "GEM/2026/R/799338",
+      "title": "Mil Grade Enclosure waterproof,Stepper Motor,Linear Actuator Tilt Motor,Controller Board,Encoder 9600 PRR,Electronic Motherboard master controller with SMPS,High Precision Gears both axes,LMG Mount,Cradle System for LMG,GPU with AI core for running AI Model,EOD Camera,Electronics box metal,Base tripod for secondary camera,Electronics communication box IP to USB,Power Supply,Wire and data relayer,Packaging and Installation,AI detection and recognition as per terrain,Auto Tracking and PTZ Servo Control Software,Application GUI System integration calibration",
+      "dept": "Department of Military Affairs",
+      "published": "2027-01-01",
+      "closing": "2027-01-02",
+      "url": "https://bidplus.gem.gov.in/showradocumentPdf/10381872"
+    },
+    {
+      "id": "GEM/2026/R/799337",
+      "title": "PTZ Camera 2MP 250 Mtr,Dome IP Camera 4MP,Bullet IP Camera 5MP,NVR 16 Channel 2 Bays,Display Monitor HD 43 inch,Optical to Ethernet Converter,HDD 10TB,6 Core SM OFC Armoured,LIU 12 Fibre Loaded,UTP Cat 6 305 mtr,UPS 3KVA 1Hr Backup,4 Port POE Switch,4 Port GB Switch,16 Port GB Switch,Jack Panel 16 Port,CAT 6 Patch Cord 2mtr,Pigtail,HDMI 5 Mtr,Wireless Mouse,Power Strip 2 Socket,Jointing Box Normal Size,Weather Box,Swivel Barrier 2 Lane,Swivel Barrier 1 Lane,HDMI Splitter 1east 2 2 nos and hdmi,Proximity Card,Biometric with card reader,Single Door Controller,Web Camera,Visitor Management Standard Package License,Console System for access control control software,Biometric and Card and PIN Door Lock,32U Floor Mount Rack,Cable Laying Charges,Testing Commissioning and Installation",
+      "dept": "Department of Military Affairs",
+      "published": "2027-01-01",
+      "closing": "2027-01-02",
+      "url": "https://bidplus.gem.gov.in/showradocumentPdf/10381864"
+    },
+    {
+      "id": "GEM/2026/R/799222",
+      "title": "Ambient Air Quality Monitoring System to monitor and display PM2.5, PM10 and AQI,Ambient Air Quality Monitoring System to monitor and display PM2.5, PM10, NO2, SO2 and AQI,Mounting frame structure,Central monitoring software platform,Annual Maintenance Contract",
+      "dept": "Ministry of Ports, Shipping and Waterways",
+      "published": "2027-01-01",
+      "closing": "2027-01-02",
+      "url": "https://bidplus.gem.gov.in/showradocumentPdf/10380992"
+    },
+    {
+      "id": "GEM/2026/R/799143",
+      "title": "HD Video Camera 30X,Table top Receiver mini 4 channel,On Screen Display Function,Camera Control Software,Optical Cable 20 m,Optical Cable 15 m,Optical Cable 10 m,Mechanically robusted pan or tilt unit for mobile use e.g. on tripod,Monopod Head,Monopod wood with casters",
+      "dept": "Department of Heavy Industry",
+      "published": "2027-01-01",
+      "closing": "2027-01-04",
+      "url": "https://bidplus.gem.gov.in/showradocumentPdf/10380250"
+    },
+    {
+      "id": "GEM/2026/B/8320817",
+      "title": "Fixed Workstation with Curved Display,Interactive Large Display 86 inch,VC Camera with Stand,EMI and EMC Shielded Camera with controller including software and accessories,Digital Podium with Internal Computing Device,VC Mic wired,Cordless Collar Mic,08 x Wireless Goose Neck Mics with Controller,Wall Mount Audio Speaker for VC,Digital Audio Signal processor with Amplifier,Audio Podium digital lectern,Biometric and Face Access Device,HDR Network AV Encoder and Decoder,24 Ports L2 Manageable Switch,48 Ports VoIP Gateway IAD,VoIP Audio Tele sets,Workstation Platforms",
+      "dept": "Department of Military Affairs",
+      "published": "2027-01-01",
+      "closing": "2027-01-22",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10220043"
+    },
+    {
+      "id": "GEM/2026/B/8283465",
+      "title": "12 Core Armored OFC,Trenching Piping Civil Works,Industrial Networking Switches SFP,Central Server,Storage NAS System,Operator Work Stations,UHF RFID Readers,Outdoor LED Matrix Displays,Vehicles RFID Tags,Flap Barriers,Biometric Terminals,Access Controllers,Conference Room Biometric Terminals,EM Locks Exit Buttons,Visitor Enrollment Kits,Centralised Access Control Software,Installation Commissioning Training",
+      "dept": "Department of Military Affairs",
+      "published": "2027-01-01",
+      "closing": "2027-01-12",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10176918"
+    },
+    {
+      "id": "GEM/2026/B/8361398",
+      "title": "CDR, IPDR and Tower Dump Analysis Software",
+      "dept": "Home Department Gujarat",
+      "published": "2027-01-01",
+      "closing": "2027-01-15",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10267029"
+    },
+    {
+      "id": "GEM/2026/B/8347161",
+      "title": "IgM RF ELISA Kit,Myositis Profile / Blot Test with dedicated evaluation software",
+      "dept": "Employees State Insuarnce Corporation",
+      "published": "2027-01-01",
+      "closing": "2027-01-22",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10250671"
+    },
+    {
+      "id": "GEM/2026/B/8368791",
+      "title": "Online Training on Recruiting Software eDMASS",
+      "dept": "Department of Military Affairs",
+      "published": "2027-01-01",
+      "closing": "2027-01-11",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10275480"
+    },
+    {
+      "id": "GEM/2026/B/8448926",
+      "title": "Unity Industry Software License",
+      "dept": "Department of Electronics and Information Technology",
+      "published": "2027-01-01",
+      "closing": "2027-01-11",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10368294"
+    },
+    {
+      "id": "GEM/2026/B/8341206",
+      "title": "Anti Nuclear Antibody Profile / Blot (ANA) with dedicated evaluation software",
+      "dept": "Employees State Insuarnce Corporation",
+      "published": "2027-01-01",
+      "closing": "2027-01-22",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10243804"
     },
     {
       "id": "GEM/2026/R/798465",
@@ -211,44 +307,140 @@
       "url": "https://bidplus.gem.gov.in/showbidDocument/10307833"
     },
     {
-      "id": "GEM/2026/R/797877",
-      "title": "AMC of Integrated Security and Surveillance System - Outdoor Perimeter Security; Comprehensive; Hardware, Software, Networking System; Consumables to be provided by Service Provider (included in the contract cost)",
-      "dept": "Department of Military Affairs",
-      "published": "2026-12-30",
-      "closing": "2026-12-31",
-      "url": "https://bidplus.gem.gov.in/showradocumentPdf/10369821"
+      "id": "GEM/2026/B/8460724",
+      "title": "SMART CLASS EQUIPMENT WITH DIGITAL CONTENTS SOFTWARE",
+      "dept": "Urban Development Department Uttar Pradesh",
+      "published": "2026-12-31",
+      "closing": "2027-01-11",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10381698"
     },
     {
-      "id": "GEM/2026/R/797785",
-      "title": "Software Toolkit for extraction and analysis of CCTV footage with accessories",
-      "dept": "Home Department Jharkhand",
-      "published": "2026-12-30",
-      "closing": "2026-12-31",
-      "url": "https://bidplus.gem.gov.in/showradocumentPdf/10368890"
+      "id": "GEM/2026/B/8460801",
+      "title": "SMART CLASS EQUIPMENT WITH DIGITAL CONTENTS SOFTWARE",
+      "dept": "Urban Development Department Uttar Pradesh",
+      "published": "2026-12-31",
+      "closing": "2027-01-11",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10381796"
     },
     {
-      "id": "GEM/2026/R/797779",
-      "title": "Software For previewing and categorized analysis of Computer artifacts with imager, write blocker",
-      "dept": "Home Department Jharkhand",
-      "published": "2026-12-30",
-      "closing": "2026-12-31",
-      "url": "https://bidplus.gem.gov.in/showradocumentPdf/10368877"
+      "id": "GEM/2026/B/8460851",
+      "title": "SMART CLASS EQUIPMENT WITH DIGITAL CONTENTS SOFTWARE",
+      "dept": "Urban Development Department Uttar Pradesh",
+      "published": "2026-12-31",
+      "closing": "2027-01-11",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10381849"
     },
     {
-      "id": "GEM/2026/R/797787",
-      "title": "Software based toolkit analysis of smartphones and cloud artifacts",
-      "dept": "Home Department Jharkhand",
-      "published": "2026-12-30",
-      "closing": "2026-12-31",
-      "url": "https://bidplus.gem.gov.in/showradocumentPdf/10368898"
+      "id": "GEM/2026/B/8460831",
+      "title": "SMART CLASS EQUIPMENT WITH DIGITAL CONTENTS SOFTWARE",
+      "dept": "Urban Development Department Uttar Pradesh",
+      "published": "2026-12-31",
+      "closing": "2027-01-11",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10381829"
     },
     {
-      "id": "GEM/2026/R/797604",
-      "title": "P 1.56 active LED data wall 4800 x 3037.5 mm reference active area 3072x1944 native pixels complete cabinet array,4K UHD LED system controller sending unit 8 point 2944 million pixel capacity compatible receiving electronics and configuration software,4 window 4K multiviewer cum 4 x 2 matrix switcher with HDMI and HD BaseT outputs,20 m true 4K HDMI active optical cable,60 m true 4K HDMI active optical cable,Digital signage CMS and compatible player or controller licence with local deployment,High performance desktop workstation with 32 GB DDR5 1 TB NVMe dedicated 8 GB GPU 27 inch monitor OS and peripherals,4K desktop visualizer with integrated illumination and recording,10 KVA 10 kW online UPS external battery type,12 V 42 Ah SMF VRLA AGM batteries,1.5 KVA 865 W workstation UPS internal battery type,1 TR inverter temperature and humidity control unit, matched indoor and outdoor assemblies",
-      "dept": "Department of Military Affairs",
-      "published": "2026-12-30",
-      "closing": "2026-12-31",
-      "url": "https://bidplus.gem.gov.in/showradocumentPdf/10367165"
+      "id": "GEM/2026/B/8460619",
+      "title": "Warehousing Service - Per MT - Monthly Basis - Food grain storage, PWS HINGOLI; Dry /normal warehouse.; Godown with services (preservation, insurance, watch & ward); Hardware & Software by the service provider",
+      "dept": "Department of Food and Public Distribution",
+      "published": "2026-12-31",
+      "closing": "2027-01-21",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10381578"
+    },
+    {
+      "id": "GEM/2026/B/8460177",
+      "title": "Audio Authentication and Analysis Software",
+      "dept": "Women Safety Division",
+      "published": "2026-12-31",
+      "closing": "2027-01-21",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10381079"
+    },
+    {
+      "id": "GEM/2026/B/8460554",
+      "title": "All In One Computer With Windows And Software,Multifunction Lazer Printer,UPS,Internet Connection Broadband Device,Installation Work",
+      "dept": "Revenue Department Uttar Pradesh",
+      "published": "2026-12-31",
+      "closing": "2027-01-11",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10381504"
+    },
+    {
+      "id": "GEM/2026/B/8456218",
+      "title": "Geographic Information System (GIS) Software (V3),Geographic Information System (GIS) Software (V3)",
+      "dept": "Department of Agricultural Research and Education (DARE)",
+      "published": "2026-12-31",
+      "closing": "2027-01-21",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10376528"
+    },
+    {
+      "id": "GEM/2026/B/8452550",
+      "title": "3D CAD Designing Software For Mechanical and General Designs",
+      "dept": "Department of Atomic Energy",
+      "published": "2026-12-31",
+      "closing": "2027-01-27",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10372405"
+    },
+    {
+      "id": "GEM/2026/B/8459759",
+      "title": "SMART CLASS EQUIPMENT WITH DIGITAL CONTENTS SOFTWARE",
+      "dept": "Education Department Gujarat",
+      "published": "2026-12-31",
+      "closing": "2027-01-15",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10380607"
+    },
+    {
+      "id": "GEM/2026/B/8459807",
+      "title": "Digital microscope camera for the existing multi header microscope with software",
+      "dept": "Department of Health and Family Welfare",
+      "published": "2026-12-31",
+      "closing": "2027-01-21",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10380661"
+    },
+    {
+      "id": "GEM/2026/B/8459956",
+      "title": "Warehousing Service - Per MT - Monthly Basis - Food grain storage, PWS YAVATMAL; AS PER MTF; Godown with services (preservation, insurance, watch & ward); Hardware & Software by the service provider",
+      "dept": "Department of Food and Public Distribution",
+      "published": "2026-12-31",
+      "closing": "2027-01-21",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10380825"
+    },
+    {
+      "id": "GEM/2026/B/8459075",
+      "title": "Software for Defect Identification in Radome Microfocal CT Scan Images",
+      "dept": "Department of Defence Research & Development",
+      "published": "2026-12-31",
+      "closing": "2027-01-21",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10379850"
+    },
+    {
+      "id": "GEM/2026/B/8459711",
+      "title": "MATLAB SOFTWARE PERPETUAL LICENSE",
+      "dept": "Department of Higher Education",
+      "published": "2026-12-31",
+      "closing": "2027-01-21",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10380548"
+    },
+    {
+      "id": "GEM/2026/B/8459841",
+      "title": "Warehousing Service - Per MT - Monthly Basis - Food grain storage, PWS AMARAVATI; AS PER MTF; Godown with services (preservation, insurance, watch & ward); Hardware & Software by the service provider",
+      "dept": "Department of Food and Public Distribution",
+      "published": "2026-12-31",
+      "closing": "2027-01-21",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10380697"
+    },
+    {
+      "id": "GEM/2026/B/8459654",
+      "title": "Warehousing Service - Per MT - Monthly Basis - Food grain storage, PWS AKOLA; Dry /normal warehouse.; Godown with services (preservation, insurance, watch & ward); Hardware & Software by the service provider",
+      "dept": "Department of Food and Public Distribution",
+      "published": "2026-12-31",
+      "closing": "2027-01-21",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10380488"
+    },
+    {
+      "id": "GEM/2026/B/8459510",
+      "title": "Entry and Mid Level Desktop Computer,Standalone Antivirus Software",
+      "dept": "Rural Development and Panchayat Raj Department Tamil Nadu",
+      "published": "2026-12-31",
+      "closing": "2027-01-11",
+      "url": "https://bidplus.gem.gov.in/showbidDocument/10380323"
     },
     {
       "id": "GEM/2026/B/8448826",
@@ -915,14 +1107,6 @@
       "url": "https://bidplus.gem.gov.in/showbidDocument/10177481"
     },
     {
-      "id": "GEM/2026/B/8433442",
-      "title": "Software Support Services 2.0 - DBIM 3 Compliance and Certification of THDCIL Website through an STQC-Empanelled Vendor; Document Management Service software; Implementation Services, Planning Services, Optimization Services; Regular Upgrades, Real-t..",
-      "dept": "THDC INDIA Limited",
-      "published": "2026-12-28",
-      "closing": "2026-12-31",
-      "url": "https://bidplus.gem.gov.in/showbidDocument/10350108"
-    },
-    {
       "id": "GEM/2026/B/8446391",
       "title": "Warehousing Service - Per MT - Monthly Basis - Foodgrain Storage Warehouse in Dev Bhumi Dwarka Revenue District; Dry /normal warehouse.; Godown with services (preservation, insurance, watch & ward); Hardware & Software by the service provider",
       "dept": "Department of Food and Public Distribution",
@@ -1067,22 +1251,6 @@
       "url": "https://bidplus.gem.gov.in/showbidDocument/10362991"
     },
     {
-      "id": "GEM/2026/B/8440291",
-      "title": "Office Productivity Suite Software",
-      "dept": "Department of Military Affairs",
-      "published": "2026-12-28",
-      "closing": "2026-12-31",
-      "url": "https://bidplus.gem.gov.in/showbidDocument/10357944"
-    },
-    {
-      "id": "GEM/2026/B/8440705",
-      "title": "Desktop, Laptop and Workstation Operating System Software",
-      "dept": "Department of Military Affairs",
-      "published": "2026-12-28",
-      "closing": "2026-12-31",
-      "url": "https://bidplus.gem.gov.in/showbidDocument/10358502"
-    },
-    {
       "id": "GEM/2026/B/8444689",
       "title": "Warehousing Service - Per MT - Monthly Basis - Foodgrain Storage Mustafabad 5410 MT; As per MTF; Godown without services; Hardware & Software by the service provider,Warehousing Service - Per MT - Monthly Basis - Foodgrain Storage Mustafabad 5410 MT; As per MTF; Godown without services; Hardware & Software by the service provider,Warehousing Service - Per MT - Monthly Basis - Foodgrain Storage Mustafabad 5410 MT; As per MTF; Godown with services (preservation, insurance, watch & ward); Hardware & Software by the service provider,Warehousing Service - Per MT - Monthly Basis - Foodgrain Storage Mustafabad 5410 MT; As per MTF; Godown with services (preservation, insurance, watch & ward); Hardware & Software by the service provider",
       "dept": "Department of Food and Public Distribution",
@@ -1115,28 +1283,12 @@
       "url": "https://bidplus.gem.gov.in/showbidDocument/10362856"
     },
     {
-      "id": "GEM/2026/B/8429361",
-      "title": "Office Productivity Suite Software",
-      "dept": "Department of Military Affairs",
-      "published": "2026-12-28",
-      "closing": "2026-12-31",
-      "url": "https://bidplus.gem.gov.in/showbidDocument/10345474"
-    },
-    {
       "id": "GEM/2026/B/8440676",
       "title": "First Person Video Googles,FPV Drone Flight Simulation Software",
       "dept": "Department of Military Affairs",
       "published": "2026-12-28",
       "closing": "2027-01-07",
       "url": "https://bidplus.gem.gov.in/showbidDocument/10358465"
-    },
-    {
-      "id": "GEM/2026/B/8429187",
-      "title": "Desktop, Laptop and Workstation Operating System Software",
-      "dept": "Department of Military Affairs",
-      "published": "2026-12-28",
-      "closing": "2026-12-31",
-      "url": "https://bidplus.gem.gov.in/showbidDocument/10345273"
     },
     {
       "id": "GEM/2026/B/8440091",
